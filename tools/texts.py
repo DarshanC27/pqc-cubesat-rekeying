@@ -35,7 +35,7 @@ def single_note(v):
 def naive_note(v):
     *most, last = map(str, v["naive_lost_steps"])
     return (f"{v['naive_lost']} of {v['naive_faults']} single faults ended in a permanent lockout. They hit steps {', '.join(most)} and {last}. In each of them the satellite "
-            "deleted the old key, and the ground never got to know. One lost telemetry frame is enough.")
+            "had deleted the old key, and the ground did not hear of it, or lost the news in a crash. One lost telemetry frame is enough.")
 
 
 def pairs_words(v):
@@ -82,7 +82,7 @@ def design_note(v):
     o, t = v["designs"]["ciphertext_only"], v["designs"]["today"]
     return (f"The estimate before the project was {e['frames']} frames and about 1 second for the ciphertext, with {e['overhead']} bytes of overhead in each frame ({e['seconds']} s). "
             f"The real overhead is {s['overhead']} bytes, and the ciphertext alone needs {o['frames']} frames and {o['seconds_frames']} s. With the X25519 key in the same message it is "
-            f"{s['frames']} frames and {s['seconds_frames']} s, or {s['seconds_radiated']} s with the channel code of the telecommand standard, which adds one byte in eight. "
+            f"{s['frames']} frames and {s['seconds_frames']} s, or {s['seconds_radiated']} s with the channel code of the telecommand standard, which turns every 7 bytes into 8. "
             f"The whole hybrid change takes {c['hybrid']['seconds']:.2f} s of contact, against {c['classical']['seconds']:.2f} s for X25519 alone and {c['signed']['seconds']:.2f} s with an ML-DSA-65 signature. "
             f"For comparison, sending one key up under a master key, as the standard does today, is a single command of {t['command_bytes']} bytes.")
 
@@ -92,13 +92,15 @@ def live_line(x):
              "S5": "all pieces in, new key saved as pending", "S8": "test under the new key accepted, old key kept", "S11": "another test, nothing deleted",
              "S12": "second command under the new key, old key deleted", "S13": "command under the old key accepted", "S16": "normal command carried out",
              "S17": "already done, reported again", "G1": "operator starts a key change", "G2": "a piece of the public keys saved", "G3": "new key saved, answer sent in pieces",
-             "G4": "asks again for missing pieces", "G6": "sends missing pieces again", "G7": "proof is right, test sent under the new key", "G9": "sends the test again",
+             "G4": "asks again for missing pieces", "G6": "sends missing pieces again", "G7": "proof is right, test sent under the new key", "G9": "sends the test again", "S9": "goes back to the old key", "S14": "goes back to the old key",
              "G10": "satellite uses the new key, confirm sent", "G12": "sends the confirm again", "G13": "satellite has deleted the old key, so the ground does too",
              "G16": "normal command", "G5": "gives up this change", "G8": "gives up this change", "G11": "gives up this change", "G14": "satellite went back, so the ground does too"}
     if x["what"] == "conditions":
         return f"loss {x['loss']:.0%}, repeats {x['repeat']:.0%}" + (f", link cut for {x['cut_for']:.0f} s" if x["cut_for"] else "")
-    rows = "; ".join(names.get(r, r) for r in x.get("rows", []))
-    return f"POWER CUT, just after saving: {rows}" if x["what"].startswith("CRASH") else rows if x["what"] == "step" else x["what"]
+    if x["what"].startswith("CRASH"):
+        saved = {"S5": "new key saved as pending", "G10": "saved that the satellite uses the new key"}
+        return "; ".join(saved.get(r, "new state saved") for r in x.get("rows", [])) + ". POWER CUT before anything is sent"
+    return "; ".join(names.get(r, r) for r in x.get("rows", [])) if x["what"] == "step" else x["what"]
 
 
 STANDARD_PARTS = [
@@ -178,7 +180,7 @@ A simulated small satellite changes its command keys over a poor link, using X25
 
 Can keys be changed with post-quantum key agreement over a poor link, so that both ends always recover, whatever moment something fails?
 
-The standard for small satellites, CCSDS 355.1-B-1, sends new keys up under a master key that was loaded before launch. If that master key leaks, everyone who recorded the link can open every later key. Fresh key agreement fixes that. But a key change that fails half-way can leave the ground with a key that the satellite no longer accepts, and nobody can fly up to press reset.
+Today's standard way, CCSDS 355.1-B-1, sends new keys up under a master key that the satellite already holds. If that master key leaks, everyone who recorded the link can open every key that was sent under it. Fresh key agreement avoids that. But a key change that fails half-way can leave the ground with a key that the satellite no longer accepts, and nobody can fly up to press reset.
 
 ## The short answer
 
@@ -205,7 +207,7 @@ The old key is kept until the new one has been used twice. [The state table](doc
 
 If anything stops half-way, time limits lead back to the old key, or on to the new one.
 
-The new key is HKDF-SHA-256 with the old key's secret as salt, the ML-KEM secret and the X25519 secret as input, and a hash of the whole exchange as context. So it stays secret if any one of the three does, provided that HKDF does its job.
+The new key is HKDF-SHA-256 with the old key's secret as salt, the ML-KEM secret and the X25519 secret as input, and a hash of the whole exchange as context. So for someone who only listens, it stays secret as long as one of the three does, provided that HKDF does its job.
 
 ## Method
 
@@ -272,8 +274,8 @@ Six containers on two internal networks that only the link emulator and its cond
 |---|---|---|
 | After any single fault, a normal command works within two passes | pass {v['real_worst_wait']} at the latest, in {v['real_runs']} runs | `tests/test_faults.py` |
 | The naive version does get locked out | by {v['naive_lost']} of {v['naive_faults']} single faults | `tests/test_faults.py` |
-| Repeated old frames never change a key | three key changes recorded and played back in six orders | `tests/test_switch.py` |
-| An altered piece never damages the pieces already received | 2,000 altered copies of one piece | `tests/test_switch.py` |
+| Repeated old frames never change a key | every frame of three key changes, played back in five different orders | `tests/test_switch.py` |
+| An altered piece never damages the pieces already received | 2,000 copies of one piece, each with 1 to 8 bits changed | `tests/test_switch.py` |
 | Both ends derive the same key 10,000 times | 10,000 different keys in a chain, each the same at both ends | `tests/test_keys_and_store.py` |
 | The satellite never holds more than two command keys | {max(v['random_keys'], v['real_keys'], v['pairs_keys'])} at most, counted in both slots of the saved state after every save | all runs |
 | 2 frames and about 1 second for the ciphertext | {v['designs']['ciphertext_only']['frames']} frames and {v['designs']['ciphertext_only']['seconds_frames']} s; {s['hybrid']['seconds_radiated']} s for the whole answer with the channel code | `tests/test_pieces_and_link.py` |
@@ -284,7 +286,7 @@ Six containers on two internal networks that only the link emulator and its cond
 
 - **A deleted key was still there.** With two slots of saved state, the older slot keeps the deleted key until the next save. So a deletion now writes both slots, and a test looks for the old key in the raw bytes.
 - **The frame counter can lock you out on its own.** If the ground loses its counter in a reboot, the satellite refuses everything as a repeat. The same happens with a narrow window for frame numbers after a long silence.
-- **"Save, then speak" matters at the ground too.** Speaking first gave {v['rules']['speak-before-saving']['single'].get('lockout', 0)} lockouts among {sum(v['rules']['speak-before-saving']['single'].values())} single-fault runs.
+- **"Save, then speak" matters at {'both ends' if len(v['speak_ends']) > 1 else 'one end'}.** Speaking first gave {v['rules']['speak-before-saving']['single'].get('lockout', 0)} lockouts among {sum(v['rules']['speak-before-saving']['single'].values())} single-fault runs, {'from crashes of the ground and of the satellite' if len(v['speak_ends']) > 1 else 'all from crashes of the same end'}.
 - **The number of passes is hardly a question at 9,600 bit/s.** The key change fits into one short pass many times over.
 
 ## Limits

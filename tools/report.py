@@ -112,11 +112,15 @@ def numbers(folder):
           "pairs_wait": max(int(x) for x in p["real"]["waited"] if x != "None"), "pairs_keys": p["real"]["max_keys"]}
     v["designs"], v["sweep"], v["rules"], v["live"] = (load(folder, x) for x in ("designs.json", "sweep.json", "rules.json", "live-demo.json"))
     v["single"] = s
+    ends = {x["step"]: x["end"] for x in s["steps"]["real"]}    # whose crash locked the ground out, when the ends speak before they save?
+    v["speak_ends"] = {ends[where[1]] for where, what in v["rules"]["speak-before-saving"].get("by", []) if where[0] == "step" and what[1] != "other"}
     first = tests.read_text(encoding="utf-8").splitlines()[0] if tests.exists() else "0 passed, 0 failed, 0 skipped"
     v["tests"] = dict(zip(("passed", "failed", "skipped"), (int(x.split()[0]) for x in first.split(","))))
     d = {x["design"]: x for x in v["designs"]["runs"] if x["loss"] == 0}
     v["clean"] = d
     v["at"] = {(x["design"], round(x["loss"] * 100)): x for x in v["designs"]["runs"]}
+    fast = [x for x in v["sweep"] if x["speed"] == 9600]
+    v["fast_runs"], v["fast_one_pass"] = sum(x["runs"] for x in fast), f"{sum(x['passes'].get('1', 0) for x in fast):,}"
     v["sw"] = {(x["speed"], x["minutes"], round(x["loss"] * 100)): x for x in v["sweep"]}
     return v
 
@@ -139,6 +143,28 @@ def architecture():
                            [("Ground network 10.77.9.0/25", 0, 0, 1, 1), ("Space network 10.77.9.128/25", 3, 0, 3, 2)])
 
 
+def words(table):
+    """A table of words: left-aligned."""
+    return k.raw(table.replace("<table", '<table class="words"', 1))
+
+
+def live_rows(log):
+    """The log of the live demo as table rows. The same thing several times in a row is one line."""
+    rows, last = [], None
+    log = [x for x in log if x["what"] in ("step", "a pass begins", "the pass is over", "conditions") or x["what"].startswith("CRASH")]
+    for x, after in zip(log, log[1:] + [None]):
+        if after and after["what"].startswith("CRASH") and after["end"] == x["end"] and x["what"] == "step":
+            continue                                        # the line of the crash tells it
+        what, state = texts.live_line(x), f"{x['phase']}, key {x['main']}" + (f" and key {x['spare']}" if x.get("spare") else "") if "phase" in x else ""
+        if last == (x["end"], what, state):
+            n = rows[-1][4] + 1
+            rows[-1] = [*rows[-1][:2], f"{what} ({n} times)", state, n]
+        else:
+            rows.append([f"{x['t']:.1f}", x["end"].capitalize(), what, state, 1])
+        last = (x["end"], what, state)
+    return [r[:4] for r in rows]
+
+
 def results_page(v):
     pct = lambda a, b: f"{100 * a / b:.0f}%"
     loss = [0, 5, 10, 15, 20, 25, 30]
@@ -149,12 +175,13 @@ def results_page(v):
     legend = [("good", "both ends finish on the new key"), ("info", "both ends finish on the old key"), ("bad", "locked out for good"), ("none", "no such case")]
     rules = [(texts.RULE_NAMES[r], *(f"{x[kind].get('lockout', 0):,} of {sum(x[kind].values()):,}" for kind in ("single", "pairs", "random")))
              for r, x in v["rules"].items()]
-    live = [x for x in v["live"]["log"] if x["what"] in ("step", "a pass begins", "the pass is over", "conditions") or x["what"].startswith("CRASH")] if v["live"] else []
+    live = live_rows(v["live"]["log"]) if v["live"] else []
     # each step once: how did the two ends stand after it?
     stand, g, s = [], [1, None], [1, None]
     for x in v["single"]["steps"]["real"]:
         g, s = (x["keys"], s) if x["end"] == "G" else (g, x["keys"])
         if not stand or x["rows"] != ["G2"]:
+            assert {n for n in g if n} & {n for n in s if n}, "the two ends share no key here"
             stand.append((f"{x['step']}. {step_name(x)}", f"{x['t']:.2f}", show_keys(g), show_keys(s)))
     return k.page(
         "Can a satellite's keys be changed with post-quantum key agreement, without a lockout?", texts.lead(v),
@@ -162,7 +189,7 @@ def results_page(v):
                  (f"{v['random_lost']} of {v['random_runs']:,}", "random key changes ended in a lockout", f"So the true rate is probably below {v['bound']:,.0f} in 100,000 (95% confidence)"),
                  (f"{v['naive_lost']} of {v['naive_faults']}", "single faults locked out the version that switches at once"),
                  (f"{c['hybrid']['seconds']:.1f} s", "of contact for a whole key change", "Hybrid, 9,600 bit/s, no loss")]),
-        k.section("After any single fault, both ends finish on the same key",
+        k.section("After any single fault, both ends finish on the same key" if not v["real_lost"] else f"{v['real_lost']} single faults end in a lockout",
                   k.grid([t for _, t in FAULT_COLUMNS], fault_table(v["single"], "real"), corner="The step that is hit", legend=legend),
                   texts.single_note(v),
                   note="One fault in each run. Point at a cell, or move to it with the Tab key, to see which keys each end held."),
@@ -170,7 +197,7 @@ def results_page(v):
                   k.grid([t for _, t in FAULT_COLUMNS], fault_table(v["single"], "naive"), corner="The step that is hit", legend=legend),
                   texts.naive_note(v), note="The naive version has the same frames, key agreement and saved state. Only the switch differs."),
         k.section("At every moment, both ends share a key that works",
-                  k.table(["Step", "Seconds", "Ground holds", "Satellite holds"], stand), note="One key change on a perfect link. The key named first is the one in use."),
+                  words(k.table(["Step", "Seconds", "Ground holds", "Satellite holds"], stand)), note="One key change on a perfect link. The key named first is the one in use."),
         k.section(f"Random trouble: {v['random_lost']} lockouts in {v['random_runs']:,} key changes",
                   k.bars([("Careful version", 100 * v["random_lost"] / v["random_runs"]), ("Naive version", 100 * v["random_naive_lost"] / v["random_naive_runs"])],
                          series=("Key changes that ended in a lockout",), unit="%", top=100), texts.random_note(v),
@@ -178,7 +205,7 @@ def results_page(v):
         k.section("Which rule matters? Switch one off and count the lockouts",
                   k.table(["Rule that was switched off", "Single faults", "Pairs of faults", "Random trouble"], rules), texts.rules_note(v),
                   note="Runs that ended in a lockout. The careful version has none in any column."),
-        k.section("One pass is enough at 9,600 bits a second. Slow links need more",
+        k.section(f"At 9,600 bits a second, {v['fast_one_pass']} of {v['fast_runs']:,} key changes fit into one pass",
                   k.lines(loss, {f"{sp:,} bit/s": [(v["sw"][(sp, 5, l)]["contact_median"],) * 2 + (v["sw"][(sp, 5, l)]["contact_95"],) for l in loss] for sp in (9600, 1200, 300)},
                           xlabel="Frames lost, in %", ylabel="Seconds of contact for one key change (line: median; band: up to the slowest 5%)", unit="s"),
                   k.table(["Link speed and pass length", *(f"{l}% loss" for l in loss)],
@@ -192,9 +219,7 @@ def results_page(v):
                             round((d["compute_us"][x]["offer"] + d["compute_us"][x]["accept"]) / 1000, 2)) for x in names]),
                   texts.design_note(v), note="A whole key change, every frame counted. Computing times are from this laptop, not from a satellite's processor."),
         k.section("The same code in six containers, with processes that really die",
-                  k.table(["Second", "Who", "What happened", "State after it"],
-                          [(f"{x['t']:.1f}", {"ground": "Ground", "satellite": "Satellite", "link": "Link", "station": "Station"}.get(x["end"], x["end"]), texts.live_line(x),
-                            f"{x['phase']}, key {x['main']}" + (f" and key {x['spare']}" if x.get("spare") else "") if "phase" in x else "") for x in live][:60]),
+                  words(k.table(["Second", "Who", "What happened", "State after it"], live)),
                   note="The live demo: two key changes. Each end is stopped dead once, right after saving, and the link is cut once."),
         k.section("How it was measured, and what it does not show", k.raw(texts.method_html(v))),
         project=texts.TITLE, tagline=texts.TAGLINE, links=[("The story", "story.html"), ("The code", texts.CODE), ("All projects", texts.SITE)])
@@ -205,7 +230,7 @@ def main():
     source, out = (ROOT / sys.argv[1], ROOT / sys.argv[1]) if small else (ROOT / "results", ROOT)
     v = numbers(source)
     write = lambda p, text: (p.parent.mkdir(parents=True, exist_ok=True), p.write_text(text, encoding="utf-8", newline="\n"))
-    wide = "table.grid tbody th { min-width: 216px; } table.grid th, table.grid td { padding: 6px 4px; font-size: 13.5px; } table.grid .chip { padding: 2px 6px; white-space: nowrap; }"
+    wide = "table.grid tbody th { min-width: 178px; } table.grid th, table.grid td { padding: 6px 4px; font-size: 13.5px; } table.grid .chip { padding: 2px 6px; white-space: nowrap; } table.words th, table.words td { text-align: left; }"
     write(out / "results.html", results_page(v).replace("</style>", wide + "\n</style>", 1))
     write(out / "story.html", story_page.page(v))
     write(out / "docs/architecture.svg", architecture())

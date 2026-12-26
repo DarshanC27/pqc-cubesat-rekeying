@@ -238,14 +238,15 @@ def designs(out, pool, runs=None, **_):
 
 def _rule(job):
     rule, kind, arg = job
-    how = {"broken": (rule,)}
+    how, by = {"broken": (rule,)}, []                       # by: the single faults that end in a lockout
     if kind == "single":
         got = [faults.verdict(faults.try_faults({where: what}, probe, **how)) for where, what in arg for probe in faults.PROBES]
+        by = [arg[i] for i in range(len(arg)) if "lockout" in got[i * len(faults.PROBES):(i + 1) * len(faults.PROBES)]]
     elif kind == "pairs":
-        return rule, kind, _pairs((*arg, how))["ends"]
+        return rule, kind, _pairs((*arg, how))["ends"], by
     else:
         got = [faults.verdict(trouble.one(seed, **how)) for seed in arg]
-    return rule, kind, collections.Counter(got)
+    return rule, kind, collections.Counter(got), by
 
 
 def rules(out, pool, runs=None, **_):
@@ -256,9 +257,10 @@ def rules(out, pool, runs=None, **_):
         jobs += [(rule, "single", base[i::4]) for i in range(4)]
         jobs += [(rule, "pairs", b) for b in base[::18 if runs is None else 60]]
         jobs += [(rule, "random", range(i, min(n, i + 250))) for i in range(0, n, 250)]
-    data = {rule: {"what": text, **{k: collections.Counter() for k in ("single", "pairs", "random")}} for rule, text in RULES.items()}
-    for rule, kind, ends in pool.map(_rule, jobs):
+    data = {rule: {"what": text, **{k: collections.Counter() for k in ("single", "pairs", "random")}, "by": []} for rule, text in RULES.items()}
+    for rule, kind, ends, by in pool.map(_rule, jobs):
         data[rule][kind].update(ends)
+        data[rule]["by"] += by
     save(out / "rules.json", data)
     for rule, d in data.items():
         print(f"without this rule: {rule}: " + ", ".join(f"{k} {d[k]['lockout']} lockouts + {d[k]['late']} late of {sum(d[k].values())}"
