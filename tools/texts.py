@@ -355,7 +355,7 @@ def readme(v):
 
 A simulated small satellite changes its command keys over a poor radio link with X25519 and ML-KEM-768 together, and a fault tester tries to make the ground station lose it.
 
-Live pages: [results]({SITE}{SLUG}/results.html) · [the story, for a child and a grown-up]({SITE}{SLUG}/story.html) · [all ten projects]({SITE})
+Live pages: [results]({SITE}{SLUG}/results.html) · [the story, for a child and a grown-up]({SITE}{SLUG}/story.html) · [all projects]({SITE})
 
 ![The data flow in eleven numbered steps](docs/architecture.svg)
 
