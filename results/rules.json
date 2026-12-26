@@ -1,0 +1,124 @@
+{
+ "test-deletes-old": {
+  "what": "the satellite deletes the old key for the first good command, the test itself",
+  "single": {
+   "new key": 497,
+   "old key": 36,
+   "lockout": 7
+  },
+  "pairs": {
+   "new key": 301,
+   "old key": 117,
+   "lockout": 2
+  },
+  "random": {
+   "new key": 50
+  }
+ },
+ "repeated-test-counts": {
+  "what": "a repeated test counts as the second good command",
+  "single": {
+   "new key": 498,
+   "old key": 42
+  },
+  "pairs": {
+   "new key": 300,
+   "old key": 120
+  },
+  "random": {
+   "new key": 50
+  }
+ },
+ "time-deletes-old": {
+  "what": "when its time is up, the satellite deletes the old key and not the new one",
+  "single": {
+   "new key": 501,
+   "old key": 36,
+   "lockout": 3
+  },
+  "pairs": {
+   "new key": 301,
+   "old key": 117,
+   "lockout": 2
+  },
+  "random": {
+   "new key": 50
+  }
+ },
+ "forget-old-early": {
+  "what": "the ground deletes the old key as soon as the satellite answers under the new one",
+  "single": {
+   "new key": 498,
+   "old key": 39,
+   "lockout": 3
+  },
+  "pairs": {
+   "new key": 300,
+   "old key": 119,
+   "lockout": 1
+  },
+  "random": {
+   "new key": 50
+  }
+ },
+ "counter-not-saved": {
+  "what": "the ground's frame counter is lost in a reboot",
+  "single": {
+   "lockout": 129,
+   "new key": 369,
+   "old key": 42
+  },
+  "pairs": {
+   "lockout": 182,
+   "old key": 64
+  },
+  "random": {
+   "lockout": 23,
+   "new key": 27
+  }
+ },
+ "narrow-window": {
+  "what": "the satellite refuses frame numbers more than 8 ahead of the last one",
+  "single": {
+   "new key": 344,
+   "lockout": 196
+  },
+  "pairs": {
+   "new key": 222,
+   "lockout": 198
+  },
+  "random": {
+   "new key": 24,
+   "lockout": 26
+  }
+ },
+ "speak-before-saving": {
+  "what": "both ends send first and save afterwards",
+  "single": {
+   "new key": 446,
+   "old key": 90,
+   "lockout": 4
+  },
+  "pairs": {
+   "new key": 284,
+   "old key": 136
+  },
+  "random": {
+   "new key": 50
+  }
+ },
+ "any-number": {
+  "what": "the satellite accepts a key change with an old number",
+  "single": {
+   "new key": 498,
+   "old key": 42
+  },
+  "pairs": {
+   "new key": 300,
+   "old key": 120
+  },
+  "random": {
+   "new key": 50
+  }
+ }
+}

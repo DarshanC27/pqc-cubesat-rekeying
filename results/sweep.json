@@ -1,0 +1,777 @@
+[
+ {
+  "loss": 0.0,
+  "minutes": 2,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 3.27,
+  "contact_95": 3.27,
+  "contact_worst": 3.27
+ },
+ {
+  "loss": 0.05,
+  "minutes": 2,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 3.79,
+  "contact_95": 5.66,
+  "contact_worst": 6.78
+ },
+ {
+  "loss": 0.1,
+  "minutes": 2,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 3.8,
+  "contact_95": 7.19,
+  "contact_worst": 9.36
+ },
+ {
+  "loss": 0.15,
+  "minutes": 2,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 5.59,
+  "contact_95": 9.52,
+  "contact_worst": 18.68
+ },
+ {
+  "loss": 0.2,
+  "minutes": 2,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 6.16,
+  "contact_95": 12.05,
+  "contact_worst": 20.05
+ },
+ {
+  "loss": 0.25,
+  "minutes": 2,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 7.2,
+  "contact_95": 14.93,
+  "contact_worst": 21.41
+ },
+ {
+  "loss": 0.3,
+  "minutes": 2,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 9.28,
+  "contact_95": 22.11,
+  "contact_worst": 27.22
+ },
+ {
+  "loss": 0.0,
+  "minutes": 5,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 3.27,
+  "contact_95": 3.27,
+  "contact_worst": 3.27
+ },
+ {
+  "loss": 0.05,
+  "minutes": 5,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 3.27,
+  "contact_95": 5.64,
+  "contact_worst": 6.16
+ },
+ {
+  "loss": 0.1,
+  "minutes": 5,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 3.8,
+  "contact_95": 6.74,
+  "contact_worst": 12.1
+ },
+ {
+  "loss": 0.15,
+  "minutes": 5,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 4.86,
+  "contact_95": 7.95,
+  "contact_worst": 11.15
+ },
+ {
+  "loss": 0.2,
+  "minutes": 5,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 5.94,
+  "contact_95": 19.98,
+  "contact_worst": 25.62
+ },
+ {
+  "loss": 0.25,
+  "minutes": 5,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 7.02,
+  "contact_95": 15.52,
+  "contact_worst": 28.77
+ },
+ {
+  "loss": 0.3,
+  "minutes": 5,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 9.89,
+  "contact_95": 22.55,
+  "contact_worst": 39.95
+ },
+ {
+  "loss": 0.0,
+  "minutes": 10,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 3.27,
+  "contact_95": 3.27,
+  "contact_worst": 3.27
+ },
+ {
+  "loss": 0.05,
+  "minutes": 10,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 3.79,
+  "contact_95": 4.9,
+  "contact_worst": 8.06
+ },
+ {
+  "loss": 0.1,
+  "minutes": 10,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 4.44,
+  "contact_95": 8.0,
+  "contact_worst": 9.64
+ },
+ {
+  "loss": 0.15,
+  "minutes": 10,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 5.59,
+  "contact_95": 9.99,
+  "contact_worst": 12.53
+ },
+ {
+  "loss": 0.2,
+  "minutes": 10,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 5.87,
+  "contact_95": 13.14,
+  "contact_worst": 23.54
+ },
+ {
+  "loss": 0.25,
+  "minutes": 10,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 7.65,
+  "contact_95": 19.28,
+  "contact_worst": 31.23
+ },
+ {
+  "loss": 0.3,
+  "minutes": 10,
+  "speed": 9600,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 9.55,
+  "contact_95": 19.94,
+  "contact_worst": 31.51
+ },
+ {
+  "loss": 0.0,
+  "minutes": 2,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 25.89,
+  "contact_95": 25.89,
+  "contact_worst": 25.89
+ },
+ {
+  "loss": 0.05,
+  "minutes": 2,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 28.22,
+  "contact_95": 39.57,
+  "contact_worst": 48.53
+ },
+ {
+  "loss": 0.1,
+  "minutes": 2,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 28.27,
+  "contact_95": 48.53,
+  "contact_worst": 58.44
+ },
+ {
+  "loss": 0.15,
+  "minutes": 2,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 37.55,
+  "contact_95": 60.03,
+  "contact_worst": 69.85
+ },
+ {
+  "loss": 0.2,
+  "minutes": 2,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 41.26,
+  "contact_95": 71.89,
+  "contact_worst": 88.27
+ },
+ {
+  "loss": 0.25,
+  "minutes": 2,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 45.32,
+  "contact_95": 89.04,
+  "contact_worst": 107.48
+ },
+ {
+  "loss": 0.3,
+  "minutes": 2,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 54.61,
+  "contact_95": 95.51,
+  "contact_worst": 108.32
+ },
+ {
+  "loss": 0.0,
+  "minutes": 5,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 25.89,
+  "contact_95": 25.89,
+  "contact_worst": 25.89
+ },
+ {
+  "loss": 0.05,
+  "minutes": 5,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 25.89,
+  "contact_95": 39.57,
+  "contact_worst": 43.53
+ },
+ {
+  "loss": 0.1,
+  "minutes": 5,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 28.27,
+  "contact_95": 44.47,
+  "contact_worst": 62.85
+ },
+ {
+  "loss": 0.15,
+  "minutes": 5,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 33.15,
+  "contact_95": 50.91,
+  "contact_worst": 66.91
+ },
+ {
+  "loss": 0.2,
+  "minutes": 5,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 39.49,
+  "contact_95": 71.37,
+  "contact_worst": 118.1
+ },
+ {
+  "loss": 0.25,
+  "minutes": 5,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 45.59,
+  "contact_95": 77.48,
+  "contact_worst": 115.16
+ },
+ {
+  "loss": 0.3,
+  "minutes": 5,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 57.33,
+  "contact_95": 98.12,
+  "contact_worst": 149.89
+ },
+ {
+  "loss": 0.0,
+  "minutes": 10,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 25.89,
+  "contact_95": 25.89,
+  "contact_worst": 25.89
+ },
+ {
+  "loss": 0.05,
+  "minutes": 10,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 28.22,
+  "contact_95": 37.09,
+  "contact_worst": 53.43
+ },
+ {
+  "loss": 0.1,
+  "minutes": 10,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 31.32,
+  "contact_95": 49.69,
+  "contact_worst": 62.56
+ },
+ {
+  "loss": 0.15,
+  "minutes": 10,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 38.41,
+  "contact_95": 59.87,
+  "contact_worst": 73.42
+ },
+ {
+  "loss": 0.2,
+  "minutes": 10,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 39.44,
+  "contact_95": 68.95,
+  "contact_worst": 90.92
+ },
+ {
+  "loss": 0.25,
+  "minutes": 10,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 47.67,
+  "contact_95": 93.5,
+  "contact_worst": 145.47
+ },
+ {
+  "loss": 0.3,
+  "minutes": 10,
+  "speed": 1200,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 55.56,
+  "contact_95": 96.51,
+  "contact_worst": 137.98
+ },
+ {
+  "loss": 0.0,
+  "minutes": 2,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 103.45,
+  "contact_95": 103.45,
+  "contact_worst": 103.45
+ },
+ {
+  "loss": 0.05,
+  "minutes": 2,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 69,
+   "2": 31
+  },
+  "contact_median": 111.98,
+  "contact_95": 188.82,
+  "contact_worst": 224.29
+ },
+ {
+  "loss": 0.1,
+  "minutes": 2,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 58,
+   "2": 40,
+   "3": 2
+  },
+  "contact_median": 112.19,
+  "contact_95": 221.55,
+  "contact_worst": 256.8
+ },
+ {
+  "loss": 0.15,
+  "minutes": 2,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "2": 74,
+   "3": 3,
+   "1": 23
+  },
+  "contact_median": 175.3,
+  "contact_95": 232.82,
+  "contact_worst": 344.29
+ },
+ {
+  "loss": 0.2,
+  "minutes": 2,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 6,
+   "2": 82,
+   "3": 12
+  },
+  "contact_median": 180.3,
+  "contact_95": 300.3,
+  "contact_worst": 352.82
+ },
+ {
+  "loss": 0.25,
+  "minutes": 2,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "2": 69,
+   "1": 7,
+   "3": 18,
+   "4": 5,
+   "5": 1
+  },
+  "contact_median": 196.81,
+  "contact_95": 368.28,
+  "contact_worst": 496.55
+ },
+ {
+  "loss": 0.3,
+  "minutes": 2,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "2": 51,
+   "4": 14,
+   "3": 32,
+   "5": 1,
+   "6": 1,
+   "1": 1
+  },
+  "contact_median": 229.59,
+  "contact_95": 420.3,
+  "contact_worst": 608.28
+ },
+ {
+  "loss": 0.0,
+  "minutes": 5,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 103.45,
+  "contact_95": 103.45,
+  "contact_worst": 103.45
+ },
+ {
+  "loss": 0.05,
+  "minutes": 5,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 103.45,
+  "contact_95": 155.85,
+  "contact_worst": 171.65
+ },
+ {
+  "loss": 0.1,
+  "minutes": 5,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 112.19,
+  "contact_95": 173.15,
+  "contact_worst": 245.17
+ },
+ {
+  "loss": 0.15,
+  "minutes": 5,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 129.39,
+  "contact_95": 200.43,
+  "contact_worst": 260.63
+ },
+ {
+  "loss": 0.2,
+  "minutes": 5,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 97,
+   "2": 3
+  },
+  "contact_median": 156.08,
+  "contact_95": 280.69,
+  "contact_worst": 441.15
+ },
+ {
+  "loss": 0.25,
+  "minutes": 5,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 95,
+   "2": 5
+  },
+  "contact_median": 175.7,
+  "contact_95": 296.04,
+  "contact_worst": 438.26
+ },
+ {
+  "loss": 0.3,
+  "minutes": 5,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 85,
+   "2": 15
+  },
+  "contact_median": 224.34,
+  "contact_95": 386.88,
+  "contact_worst": 543.8
+ },
+ {
+  "loss": 0.0,
+  "minutes": 10,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 103.45,
+  "contact_95": 103.45,
+  "contact_worst": 103.45
+ },
+ {
+  "loss": 0.05,
+  "minutes": 10,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 111.98,
+  "contact_95": 147.45,
+  "contact_worst": 208.99
+ },
+ {
+  "loss": 0.1,
+  "minutes": 10,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 123.62,
+  "contact_95": 190.85,
+  "contact_worst": 244.0
+ },
+ {
+  "loss": 0.15,
+  "minutes": 10,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 150.37,
+  "contact_95": 229.61,
+  "contact_worst": 287.28
+ },
+ {
+  "loss": 0.2,
+  "minutes": 10,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 155.91,
+  "contact_95": 268.03,
+  "contact_worst": 321.96
+ },
+ {
+  "loss": 0.25,
+  "minutes": 10,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 184.81,
+  "contact_95": 348.06,
+  "contact_worst": 537.15
+ },
+ {
+  "loss": 0.3,
+  "minutes": 10,
+  "speed": 300,
+  "runs": 100,
+  "passes": {
+   "1": 100
+  },
+  "contact_median": 210.96,
+  "contact_95": 366.91,
+  "contact_worst": 513.47
+ }
+]

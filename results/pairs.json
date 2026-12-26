@@ -1,0 +1,16 @@
+{
+ "first_faults": 9,
+ "of": 180,
+ "real": {
+  "runs": 1055,
+  "ends": {
+   "new key": 892,
+   "old key": 163
+  },
+  "waited": {
+   "1": 1055
+  },
+  "max_keys": 2,
+  "bad": []
+ }
+}
