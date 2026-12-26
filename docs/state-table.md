@@ -44,7 +44,7 @@ This table was written before the code. A test (`tests/test_state_table.py`) rea
 | S14 | TRIAL | time is up | IDLE | deletes the new key, goes back to the old key |
 | S15 | TRIAL | "begin" with a higher number under the old key | COLLECTING | deletes the new key, goes back to the old key, makes fresh key pairs |
 | S16 | IDLE, COLLECTING, PENDING | a command or a question under the key in use | same | carries it out, reports |
-| S17 | any | a "begin" or a piece that does not fit the change in progress | same | does nothing except report where it stands |
+| S17 | any | a key-change message that does not fit where it stands: an old change number, another design, a piece it already has, a late test or confirm | same | does nothing except report where it stands |
 | S18 | any | a frame that is damaged, altered, repeated, or under a key it does not hold | same | nothing at all: no save, no answer |
 
 ## Ground: states

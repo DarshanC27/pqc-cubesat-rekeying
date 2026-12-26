@@ -1,4 +1,4 @@
-"""Agreeing on the new key. All algorithms come from the `cryptography` package; only the way they are joined is mine.
+"""Agreeing on the new key. All algorithms come from the `cryptography` package; only the way they are joined is from this project.
 
     offer   (down)  satellite's fresh X25519 public key, and its fresh ML-KEM-768 public key
     answer  (up)    ground's fresh X25519 public key, the ML-KEM-768 ciphertext, and in the "signed" design an

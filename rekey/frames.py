@@ -15,7 +15,7 @@ SCID = 0x309                       # a made-up spacecraft number: real ones are 
 TC_VC, TC_MAP, TM_VC = 1, 1, 0
 TC_MAX = 1024                      # the longest telecommand frame that 232.0-B-4 allows
 TC_OVERHEAD = 5 + 1 + 6 + 16 + 2   # frame header, segment header, security header, tag, CRC
-TM_LEN = 256                       # telemetry frames have one fixed length in a mission; this length is my choice
+TM_LEN = 256                       # telemetry frames have one fixed length in a mission; this length is chosen here
 TM_OVERHEAD = 6 + 6 + 16 + 2
 TM_ROOM = TM_LEN - TM_OVERHEAD
 

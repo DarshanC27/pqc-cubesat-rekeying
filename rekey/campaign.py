@@ -172,7 +172,7 @@ def _sweep(job):
 
 
 def sweep(out, pool, runs=None, **_):
-    n = runs or 500
+    n = runs or 200
     jobs = [(loss / 100, minutes, speed, n) for speed in (9600, 1200, 300) for minutes in (2, 5, 10) for loss in (0, 5, 10, 15, 20, 25, 30)]
     data = list(pool.map(_sweep, jobs))
     save(out / "sweep.json", data)
@@ -249,12 +249,12 @@ def _rule(job):
 
 
 def rules(out, pool, runs=None, **_):
-    n = runs or 5000
+    n = runs or 2000
     base = faults.points(faults.trace())
     jobs = []
     for rule in RULES:
         jobs += [(rule, "single", base[i::4]) for i in range(4)]
-        jobs += [(rule, "pairs", b) for b in base[::9 if runs is None else 60]]
+        jobs += [(rule, "pairs", b) for b in base[::18 if runs is None else 60]]
         jobs += [(rule, "random", range(i, min(n, i + 250))) for i in range(0, n, 250)]
     data = {rule: {"what": text, **{k: collections.Counter() for k in ("single", "pairs", "random")}} for rule, text in RULES.items()}
     for rule, kind, ends in pool.map(_rule, jobs):
