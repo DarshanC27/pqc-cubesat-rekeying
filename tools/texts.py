@@ -64,8 +64,12 @@ def rules_note(v):
     text = ("The fault tester is only worth something if it finds broken versions. "
             f"Of {len(v['rules'])} rules, {len(v['rules']) - len(idle)} led to lockouts when they were switched off. ")
     if idle:
-        text += ("Not needed in these tests: " + "; ".join(f'"{RULE_NAMES[r].split(" (")[0]}"' for r in idle) +
-                 ". The frame numbers already stop old and repeated messages, so " + ("this rule is" if len(idle) == 1 else "these rules are") + " a second line of defence. ")
+        text += ("These runs found no lockout without: " + "; ".join(f'"{RULE_NAMES[r].split(" (")[0]}"' for r in idle) + ". That does not make a rule useless. ")
+        if "repeated-test-counts" in idle:
+            text += ("The rule about repeated tests is needed when the ground sends its test twice, both arrive, every answer is lost, and the ground then gives up and deletes "
+                     "the new key. That takes several faults in a row, so a direct test in tests/test_switch.py covers it. ")
+        if "any-number" in idle:
+            text += "For the numbers of key changes, the frame numbers already stop old messages, so that rule is a second line of defence. "
     return text + ("The narrow window is worth a thought: the security standard lets a mission choose how far ahead a frame number may be. A ground station that "
                    "calls into a dead link runs past a small window and is then refused for good.")
 
@@ -295,18 +299,23 @@ Six containers on two internal networks that only the link emulator and its cond
 
 - **A deleted key was still there.** With two slots of saved state, the older slot keeps the deleted key until the next save. So a deletion now writes both slots, and a test looks for the old key in the raw bytes.
 - **The frame counter can lock you out on its own.** If the ground loses its counter in a reboot, the satellite refuses everything as a repeat. The same happens with a narrow window for frame numbers after a long silence.
-- **"Save, then speak" matters at {'both ends' if len(v['speak_ends']) > 1 else 'one end'}.** Speaking first gave {v['rules']['speak-before-saving']['single'].get('lockout', 0)} lockouts among {sum(v['rules']['speak-before-saving']['single'].values())} single-fault runs, {'from crashes of the ground and of the satellite' if len(v['speak_ends']) > 1 else 'all from crashes of the same end'}.
+- **"Save, then speak" matters.** Speaking first gave {v['rules']['speak-before-saving']['single'].get('lockout', 0)} lockouts among {sum(v['rules']['speak-before-saving']['single'].values())} single-fault runs.
 - **The number of passes is hardly a question at 9,600 bit/s.** The key change fits into one short pass many times over.
 
 ## Limits
 
 {chr(10).join('- ' + x for x in limits(v))}
 - Commands are authenticated, not hidden. That is the standard's baseline for telecommand. Anyone who listens can read them.
+
+### Left out or made smaller
+
 - The optional last stage, using a changed key with NASA's CryptoLib, was not attempted.
+- {v['pairs_firsts']} of the {v['pairs_of']} single faults were combined with every later second fault, not all of them.
+- The table of passes comes from {v['sweep'][0]['runs']} key changes for each setting. The table of rules uses {sum(v['rules']['narrow-window']['random'].values())} random runs for each rule. `python run.py` does more of all three.
 
 ## Next steps
 
-1. Prove the switch with a model checker such as TLA+, and compare it with the tests.
+1. Search every order of events with a model checker such as TLA+, and compare it with the tests.
 2. Let the satellite sign its public keys too, so that a stolen current key can't fool the ground.
 3. Run the satellite's side on a small ARM board, and measure time and memory.
 4. Use a changed key with CryptoLib.

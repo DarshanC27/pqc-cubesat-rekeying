@@ -119,8 +119,6 @@ def numbers(folder):
           "pairs_wait": max(int(x) for x in p["real"]["waited"] if x != "None"), "pairs_keys": p["real"]["max_keys"]}
     v["designs"], v["sweep"], v["rules"], v["live"] = (load(folder, x) for x in ("designs.json", "sweep.json", "rules.json", "live-demo.json"))
     v["single"] = s
-    ends = {x["step"]: x["end"] for x in s["steps"]["real"]}    # whose crash locked the ground out, when the ends speak before they save?
-    v["speak_ends"] = {ends[where[1]] for where, what in v["rules"]["speak-before-saving"].get("by", []) if where[0] == "step" and what[1] != "other"}
     first, about = tests.read_text(encoding="utf-8").splitlines()[:2]
     v["tests"] = dict(zip(("passed", "failed", "skipped"), (int(x.split()[0]) for x in first.split(","))))
     v["tests_date"] = about.split(",")[0]

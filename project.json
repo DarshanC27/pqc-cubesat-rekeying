@@ -1,0 +1,63 @@
+{
+ "id": "P09",
+ "slug": "pqc-cubesat-rekeying",
+ "title": "Changing a satellite's keys with post-quantum key agreement, without a lockout",
+ "tagline": "Post-quantum key changes for a simulated small satellite that survive a cut link or a power cut at any step",
+ "question": "Can keys be changed with post-quantum key agreement over a poor link, so that both ends always recover, whatever moment something fails?",
+ "answer": "Yes, in this simulation. 180 different single faults, spread over every step, caused 0 lockouts, and 100,000 random key changes caused 0. A version that switches at once was locked out by 10 of its 132 single faults.",
+ "headline": [
+  {
+   "value": "0 of 180",
+   "label": "single faults locked the ground out"
+  },
+  {
+   "value": "0 of 100,000",
+   "label": "random key changes ended in a lockout"
+  },
+  {
+   "value": "3.3 s",
+   "label": "of contact for a whole key change at 9,600 bit/s"
+  }
+ ],
+ "steps": [
+  "The satellite sends fresh public keys in telemetry",
+  "The ground answers with a ciphertext and its own fresh key, cut into tagged pieces",
+  "The satellite saves the new key as pending and only then reports it",
+  "A test under the new key makes it active. The old key stays",
+  "Only a second command deletes the old key",
+  "Time limits lead back to the old key",
+  "A fault tester breaks every step"
+ ],
+ "stack": [
+  "Python 3.13",
+  "Docker",
+  "cryptography 51.0.1"
+ ],
+ "algorithms": [
+  "ML-KEM-768",
+  "X25519",
+  "ML-DSA-65",
+  "HKDF-SHA-256",
+  "AES-256-CMAC"
+ ],
+ "standards": [
+  "CCSDS 232.0-B-4",
+  "CCSDS 355.0-B-2",
+  "CCSDS 132.0-B-3",
+  "FIPS 203",
+  "FIPS 204"
+ ],
+ "limits": [
+  "Everything is simulated. No radio, no real orbit and no satellite hardware. The key-change messages are experimental and approved by nobody.",
+  "The argument for no lockout is a table and tests, not a machine-checked proof. Three or more faults were only tried at random.",
+  "An attacker who already has the current key and can also transmit can replace the ground in the hybrid design. The signed design stops that at the satellite, but not a false satellite that talks to the ground.",
+  "Saved state is assumed to stay as it was written. Memory that goes bad later, and wear of the flash, are left out."
+ ],
+ "tests": {
+  "passed": 53,
+  "failed": 0,
+  "skipped": 0,
+  "command": "python run.py tests",
+  "date": "2026-12-26"
+ }
+}
