@@ -211,7 +211,7 @@ def results_page(v):
         k.section("Which rule matters? Switch one off and count the lockouts",
                   k.table(["Rule that was switched off", "Single faults", "Pairs of faults", "Random trouble"], rules), texts.rules_note(v),
                   note="Runs that ended in a lockout. The careful version has none in any column."),
-        k.section(f"{v['orders']['careful']['states']:,} states, every order of events, {v['orders']['careful']['no_shared_key'] + v['orders']['careful']['no_command']} lockouts",
+        k.section(f"Every order of events, up to a limit: {v['orders']['careful']['states']:,} states, {v['orders']['careful']['no_shared_key'] + v['orders']['careful']['no_command']} lockouts",
                   k.table(["Version", "The ground speaks at most", "States reached", "States without a shared key"],
                           [("Careful version", f"{(o := v['orders']['careful'])['sends']} times", o["states"], o["no_shared_key"]),
                            *((texts.RULE_NAMES[r], f"{x['sends']} times", x["states"], x["no_shared_key"]) for r, x in v["orders"]["rules"].items())]),
