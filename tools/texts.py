@@ -21,7 +21,7 @@ RULE_NAMES = {
 def lead(v):
     good = not (v["real_lost"] or v["random_lost"] or v["pairs_lost"])
     return (("Yes, in this simulation. " if good else "Not always. ") +
-            f"{v['real_faults']} different single faults, one at every step, caused {v['real_lost']} lockouts, and {v['random_runs']:,} random key changes caused "
+            f"{v['real_faults']} different single faults, spread over every step, caused {v['real_lost']} lockouts, and {v['random_runs']:,} random key changes caused "
             f"{v['random_lost']}. A version that switches at once was locked out by {v['naive_lost']} of its {v['naive_faults']} single faults.")
 
 
@@ -74,7 +74,8 @@ def sweep_note(v):
     fast = [x for x in v["sweep"] if x["speed"] == 9600]
     more = sum(x["runs"] - x["passes"].get("1", 0) for x in fast)
     return (f"At 9,600 bit/s, {more} of {sum(x['runs'] for x in fast):,} key changes needed more than one pass, even at 30% loss in 2-minute passes. "
-            "The number of passes only becomes interesting on slower links, so 1,200 and 300 bit/s were added.")
+            "The number of passes only becomes interesting on slower links, so 1,200 and 300 bit/s were added. "
+            "The time limits were switched off here, so that every key change could run to its end.")
 
 
 def design_note(v):
@@ -169,9 +170,9 @@ def fault_summary(v):
 
 
 def report(v):
+    import report as report_tools
     t, c = v["tests"], v["clean"]
     s = v["designs"]["sizes"]
-    waits = {int(x): n for x, n in v["random_wait"].items() if x != "None"}
     return f"""# {TITLE}
 
 A simulated small satellite changes its command keys over a poor link, using X25519 and ML-KEM-768 together. Everything here is simulated. No radio is involved. The key-change messages are experimental.
@@ -222,7 +223,15 @@ The new key is HKDF-SHA-256 with the old key's secret as salt, the ML-KEM secret
 
 ### Every cut point
 
-Each number is a count of runs: ended on the new key / on the old key / locked out. `results.html` has the full table, step by step, with the keys that each end held right after the fault and at the end.
+On which key did both ends finish? One fault in each run. A cell joins the three moments of the command and all frames of that step, and shows the worst case. `results.html` has the same table with the keys that each end held right after the fault and at the end.
+
+{report_tools.fault_lines(v, "real")}
+
+The naive version:
+
+{report_tools.fault_lines(v, "naive")}
+
+Counted by kind of fault: ended on the new key / on the old key / locked out.
 
 | Fault | Runs, careful | New / old / lockout | Runs, naive | New / old / lockout |
 |---|---|---|---|---|
@@ -343,7 +352,7 @@ Live pages: [results]({SITE}{SLUG}/results.html) · [the story, for a child and 
 
 ## What it found
 
-- **No single fault caused a lockout.** {v['real_faults']} faults, one at every step of a key change, {v['real_lost']} lockouts. A normal command worked in pass {v['real_worst_wait']} at the latest.
+- **No single fault caused a lockout.** {v['real_faults']} different faults, spread over every step of a key change, {v['real_lost']} lockouts. A normal command worked in pass {v['real_worst_wait']} at the latest.
 - **No random run did either.** {v['random_runs']:,} key changes with random loss, repeats, crashes and cuts, {v['random_lost']} lockouts. So the true rate is probably below {v['bound']:,.0f} in 100,000 (95% confidence). It is not "impossible".
 - **Switching at once does lose the satellite.** The naive version was locked out by {v['naive_lost']} of {v['naive_faults']} single faults and in {v['random_naive_lost']:,} of {v['random_naive_runs']:,} random runs.
 - **The post-quantum part is small.** A whole key change takes {c['hybrid']['seconds']:.1f} seconds of contact at 9,600 bit/s, against {c['classical']['seconds']:.1f} for X25519 alone.
@@ -366,7 +375,7 @@ python run.py
 | `python run.py live` | Only the live demo: six containers on two networks |
 | `python run.py report` | Only rebuilds the pages from the saved results |
 
-The containers can't reach the internet. Only making the image, the first time, downloads anything. A run that was stopped continues with the random key changes that are still missing.
+The containers can't reach the internet. Only making the image, the first time, downloads anything. If a full run is stopped half-way through the random key changes, the next one goes on from there.
 
 ## How it works
 
@@ -390,7 +399,7 @@ The numbers are those in the picture.
 
 `python run.py tests` last gave: {t['passed']} passed, {t['failed']} failed, {t['skipped']} skipped. The list is in [results/tests.txt](results/tests.txt).
 
-The tests also switch off the rules of the state table one at a time, and check that the fault tester notices.
+The tests also switch off six rules of the state table, one at a time, and check that the fault tester notices.
 
 ## Limits
 
@@ -406,11 +415,12 @@ The tests also switch off the rules of the state table one at a time, and check 
 | [rekey/sim.py](rekey/sim.py), [rekey/faults.py](rekey/faults.py), [rekey/trouble.py](rekey/trouble.py) | Simulator, fault tester, random trouble |
 | [rekey/naive.py](rekey/naive.py) | The version that switches at once |
 | [rekey/campaign.py](rekey/campaign.py), [rekey/live.py](rekey/live.py) | The experiments; the live demo in containers |
+| [docs/](docs) | The state table, the [message formats](docs/formats.md), the picture |
 | [tests/](tests), [results/](results), [tools/](tools), [docker/](docker) | Tests, saved results, page makers, the image |
 
 ## Standards and credits
 
-Telecommand frames follow CCSDS 232.0-B-4, telemetry frames 132.0-B-3, and the security fields the telecommand baseline of 355.0-B-2. The key agreement uses ML-KEM-768 (FIPS 203), ML-DSA-65 (FIPS 204), X25519 (RFC 7748) and HKDF (RFC 5869) from the [cryptography](https://cryptography.io) package. The key-change messages, the way the secrets are joined and the state table are this project's own and experimental. [REPORT.md](REPORT.md) has the full list.
+Telecommand frames follow CCSDS 232.0-B-4, telemetry frames 132.0-B-3, and the security fields the telecommand baseline of 355.0-B-2. The key agreement uses ML-KEM-768 (FIPS 203), ML-DSA-65 (FIPS 204), X25519 (RFC 7748) and HKDF (RFC 5869) from the [cryptography](https://cryptography.io) package. The key-change messages, the way the secrets are joined and the state table are this project's own and experimental. [docs/formats.md](docs/formats.md) says which part follows which document.
 
 ## Licence
 
@@ -431,4 +441,4 @@ def project(v):
                       "Only a second command deletes the old key", "Time limits lead back to the old key", "A fault tester breaks every step"],
             "stack": ["Python 3.13", "Docker", "cryptography 51.0.1"], "algorithms": ["ML-KEM-768", "X25519", "ML-DSA-65", "HKDF-SHA-256", "AES-256-CMAC"],
             "standards": ["CCSDS 232.0-B-4", "CCSDS 355.0-B-2", "CCSDS 132.0-B-3", "FIPS 203", "FIPS 204"], "limits": limits(v),
-            "tests": {**t, "command": "python run.py tests", "date": v["date"]}}
+            "tests": {**t, "command": "python run.py tests", "date": v["tests_date"]}}

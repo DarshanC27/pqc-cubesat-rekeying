@@ -74,7 +74,7 @@ def page(v):
         (key(d.TEAL, "happy"), "The new key", "They make it together, from far away.", "Made from ML-KEM-768, X25519 and the old key"),
         (box(), "The memory box", "It remembers, even when the power is off.", "Saved state that survives a reboot"),
         (storm(), "The storm", "It eats pieces of letters!", "Lost, late and repeated frames")]
-    found = ("How many times did they lose each other?", f"Each star had the same troubles: one fault at every step. From the saved run of {v['date']}.", [
+    found = ("How many times did they lose each other?", f"Both had the same kinds of trouble, one at a time, at every step. From the saved run of {v['date']}.", [
         storykit.card(satellite("sad", d.GREY), "Throws the old key away at once", f"{v['naive_lost']} times", f"Lost in {v['naive_lost']} of {v['naive_faults']} single faults: the naive version", min(12, v["naive_lost"])),
         storykit.card(satellite("happy"), "Keeps the old key until the new one works", f"{v['real_lost']} times", f"Lost in {v['real_lost']} of {v['real_faults']} single faults, and in {v['random_lost']} of {v['random_runs']:,} random runs")])
     end = ("Now you! When is it safe to throw a key away?", "Little Star is a computer program. We never talked to a real satellite.",

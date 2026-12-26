@@ -1,6 +1,8 @@
 """Run every test, print how many passed, failed and were skipped, and save that."""
-import io, sys, time, unittest
+import io, platform, sys, time, unittest
 from pathlib import Path
+import cryptography
+from cryptography.hazmat.backends.openssl import backend
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -49,10 +51,11 @@ if __name__ == "__main__":
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "results/tests.txt"
     began, details = time.time(), io.StringIO()
     r = unittest.TextTestRunner(stream=details, resultclass=Result, verbosity=0).run(unittest.defaultTestLoader.discover(HERE))
-    failed = len(r.bad)
+    failed = len(r.bad) if r.testsRun else 1               # no tests at all is a failure too
     skipped = len(r.skipped)
-    passed = r.testsRun - failed - skipped
-    text = f"{passed} passed, {failed} failed, {skipped} skipped\n\n" + "\n".join(r.lines) + "\n"
+    passed = max(0, r.testsRun - failed - skipped)
+    about = f"{time.strftime('%Y-%m-%d')}, Python {platform.python_version()}, cryptography {cryptography.__version__}, {backend.openssl_version_text()}"
+    text = f"{passed} passed, {failed} failed, {skipped} skipped\n{about}\n\n" + "\n".join(r.lines) + "\n"
     if failed or r.errors:
         text += "\n" + details.getvalue()
     out.parent.mkdir(parents=True, exist_ok=True)

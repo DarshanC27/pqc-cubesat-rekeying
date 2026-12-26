@@ -2,13 +2,12 @@
 
     python tools/report.py [FOLDER]      without a folder: results/ in, the project's own files out
 """
-import collections, datetime, json, re, sys
+import collections, json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import archkit, pagekit as k, story_page, texts  # noqa: E402
-from rekey import faults, ground, satellite  # noqa: E402
 
 FAULT_COLUMNS = [("crash before-save", "Crash before saving"), ("crash during-save", "Crash while saving"),
                  ("crash after-save", "Crash after saving, before sending"), ("crash mid-send", "Crash between two frames"),
@@ -81,10 +80,18 @@ def fault_table(data, which):
     return lines
 
 
+def fault_lines(v, which):
+    """The same table for REPORT.md."""
+    head = ["Step", *(name for _, name in FAULT_COLUMNS)]
+    words_ = {"New": "new", "Old": "old", "Out": "**lockout**", "Late": "late", "Open": "unsettled"}
+    rows = [[label, *(words_[c[1]] if c else "–" for c in cells)] for label, cells in fault_table(v["single"], which)]
+    return "\n".join("| " + " | ".join(r) + " |" for r in (head, ["---"] * len(head), *rows))
+
+
 def numbers(folder):
     """Everything that the texts and pages say, taken from the saved runs."""
-    v = {"date": datetime.date.today().isoformat()}
     s, tests = load(folder, "single-faults.json"), (folder / "tests.txt")
+    v = {"date": s["date"]}
     for which in ("real", "naive"):
         runs = s["runs"][which]
         by_fault = collections.defaultdict(list)
@@ -114,8 +121,9 @@ def numbers(folder):
     v["single"] = s
     ends = {x["step"]: x["end"] for x in s["steps"]["real"]}    # whose crash locked the ground out, when the ends speak before they save?
     v["speak_ends"] = {ends[where[1]] for where, what in v["rules"]["speak-before-saving"].get("by", []) if where[0] == "step" and what[1] != "other"}
-    first = tests.read_text(encoding="utf-8").splitlines()[0] if tests.exists() else "0 passed, 0 failed, 0 skipped"
+    first, about = tests.read_text(encoding="utf-8").splitlines()[:2]
     v["tests"] = dict(zip(("passed", "failed", "skipped"), (int(x.split()[0]) for x in first.split(","))))
+    v["tests_date"] = about.split(",")[0]
     d = {x["design"]: x for x in v["designs"]["runs"] if x["loss"] == 0}
     v["clean"] = d
     v["at"] = {(x["design"], round(x["loss"] * 100)): x for x in v["designs"]["runs"]}
@@ -145,7 +153,7 @@ def architecture():
 
 def words(table):
     """A table of words: left-aligned."""
-    return k.raw(table.replace("<table", '<table class="words"', 1))
+    return table.replace("<table", '<table class="words"', 1)
 
 
 def live_rows(log):
@@ -185,7 +193,7 @@ def results_page(v):
             stand.append((f"{x['step']}. {step_name(x)}", f"{x['t']:.2f}", show_keys(g), show_keys(s)))
     return k.page(
         "Can a satellite's keys be changed with post-quantum key agreement, without a lockout?", texts.lead(v),
-        k.tiles([(f"{v['real_lost']} of {v['real_faults']}", "single faults locked the ground out", f"One fault at every step, {v['real_runs']} runs"),
+        k.tiles([(f"{v['real_lost']} of {v['real_faults']}", "single faults locked the ground out", f"Every step broken in every way, {v['real_runs']} runs"),
                  (f"{v['random_lost']} of {v['random_runs']:,}", "random key changes ended in a lockout", f"So the true rate is probably below {v['bound']:,.0f} in 100,000 (95% confidence)"),
                  (f"{v['naive_lost']} of {v['naive_faults']}", "single faults locked out the version that switches at once"),
                  (f"{c['hybrid']['seconds']:.1f} s", "of contact for a whole key change", "Hybrid, 9,600 bit/s, no loss")]),
@@ -230,7 +238,7 @@ def main():
     source, out = (ROOT / sys.argv[1], ROOT / sys.argv[1]) if small else (ROOT / "results", ROOT)
     v = numbers(source)
     write = lambda p, text: (p.parent.mkdir(parents=True, exist_ok=True), p.write_text(text, encoding="utf-8", newline="\n"))
-    wide = "table.grid tbody th { min-width: 178px; } table.grid th, table.grid td { padding: 6px 4px; font-size: 13.5px; } table.grid .chip { padding: 2px 6px; white-space: nowrap; } table.words th, table.words td { text-align: left; }"
+    wide = "tbody th { min-width: 104px; } table.words tbody th { min-width: 44px; } table.grid tbody th { min-width: 178px; } table.grid th, table.grid td { padding: 6px 4px; font-size: 13.5px; } table.grid .chip { padding: 2px 6px; white-space: nowrap; } table.words th, table.words td { text-align: left; }"
     write(out / "results.html", results_page(v).replace("</style>", wide + "\n</style>", 1))
     write(out / "story.html", story_page.page(v))
     write(out / "docs/architecture.svg", architecture())

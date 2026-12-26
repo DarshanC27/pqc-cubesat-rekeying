@@ -143,8 +143,9 @@ def live(out):
 def tests(out):
     """All tests in one container, then the live demo as one more. Writes tests.txt."""
     file = out / "tests.txt"
+    file.unlink(missing_ok=True)                            # an old list must never stand in for this run
     box("tests/run_all.py", file.relative_to(ROOT).as_posix())
-    text = file.read_text(encoding="utf-8")
+    text = file.read_text(encoding="utf-8") if file.exists() else "0 passed, 1 failed, 0 skipped\nFAILED the tests did not finish"
     first, _, rest = text.partition("\n")
     passed, failed, skipped = (int(x.split()[0]) for x in first.split(","))
     print("The live demo: six containers, two networks, about a minute and a half...", flush=True)

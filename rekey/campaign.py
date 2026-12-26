@@ -51,7 +51,7 @@ def _single(job):
 
 
 def single(out, pool, **_):
-    data = {"steps": {}, "runs": {}}
+    data = {"date": time.strftime("%Y-%m-%d"), "steps": {}, "runs": {}}
     for name, how in (("real", {}), ("naive", {"simple": True})):
         base = faults.trace(**how)
         data["steps"][name] = base.log
@@ -134,6 +134,9 @@ def random_(out, pool, runs=None, **_):
         path = out / f"random-{name}.jsonl"
         path.parent.mkdir(parents=True, exist_ok=True)
         done = {json.loads(line)["chunk"] for line in path.read_text().splitlines()} if path.exists() else set()
+        if len(done) * size >= n:                           # finished before: start again. Stopped half-way: go on
+            path.unlink()
+            done = set()
         jobs = [(c, size, how) for c in range(-(-n // size)) if c not in done]
         with open(path, "a", encoding="utf-8", newline="\n") as f:
             for i, part in enumerate(pool.map(_random, jobs)):

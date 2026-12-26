@@ -1,0 +1,211 @@
+{
+ "runs": [
+  {
+   "design": "classical",
+   "loss": 0,
+   "runs": 1,
+   "seconds": 1.113,
+   "passes": 1,
+   "frames_up": 4,
+   "frames_down": 4,
+   "bytes_up": 169,
+   "bytes_down": 1024,
+   "air_up": 0.207,
+   "air_down": 0.867,
+   "saves_ground": 9,
+   "saves_satellite": 8
+  },
+  {
+   "design": "classical",
+   "loss": 0.1,
+   "runs": 300,
+   "seconds": 1.642,
+   "passes": 1,
+   "frames_up": 4.897,
+   "frames_down": 4.423,
+   "bytes_up": 208.47,
+   "bytes_down": 1132.373,
+   "air_up": 0.255,
+   "air_down": 0.958,
+   "saves_ground": 9.897,
+   "saves_satellite": 8.423
+  },
+  {
+   "design": "classical",
+   "loss": 0.3,
+   "runs": 300,
+   "seconds": 5.318,
+   "passes": 1,
+   "frames_up": 8.323,
+   "frames_down": 5.727,
+   "bytes_up": 349.463,
+   "bytes_down": 1466.027,
+   "air_up": 0.428,
+   "air_down": 1.241,
+   "saves_ground": 13.323,
+   "saves_satellite": 9.727
+  },
+  {
+   "design": "hybrid",
+   "loss": 0,
+   "runs": 1,
+   "seconds": 3.272,
+   "passes": 1,
+   "frames_up": 5,
+   "frames_down": 9,
+   "bytes_up": 1292,
+   "bytes_down": 2304,
+   "air_up": 1.282,
+   "air_down": 1.95,
+   "saves_ground": 14,
+   "saves_satellite": 9
+  },
+  {
+   "design": "hybrid",
+   "loss": 0.1,
+   "runs": 300,
+   "seconds": 4.619,
+   "passes": 1,
+   "frames_up": 6.753,
+   "frames_down": 10.053,
+   "bytes_up": 1674.123,
+   "bytes_down": 2573.653,
+   "air_up": 1.665,
+   "air_down": 2.178,
+   "saves_ground": 15.527,
+   "saves_satellite": 10.033
+  },
+  {
+   "design": "hybrid",
+   "loss": 0.3,
+   "runs": 300,
+   "seconds": 11.283,
+   "passes": 1,
+   "frames_up": 12.39,
+   "frames_down": 13.14,
+   "bytes_up": 2829.79,
+   "bytes_down": 3363.84,
+   "air_up": 2.828,
+   "air_down": 2.847,
+   "saves_ground": 20.477,
+   "saves_satellite": 12.497
+  },
+  {
+   "design": "signed",
+   "loss": 0,
+   "runs": 1,
+   "seconds": 6.563,
+   "passes": 1,
+   "frames_up": 8,
+   "frames_down": 9,
+   "bytes_up": 4706,
+   "bytes_down": 2304,
+   "air_up": 4.573,
+   "air_down": 1.95,
+   "saves_ground": 14,
+   "saves_satellite": 12
+  },
+  {
+   "design": "signed",
+   "loss": 0.1,
+   "runs": 300,
+   "seconds": 8.966,
+   "passes": 1,
+   "frames_up": 10.68,
+   "frames_down": 10.363,
+   "bytes_up": 6163.79,
+   "bytes_down": 2653.013,
+   "air_up": 5.993,
+   "air_down": 2.245,
+   "saves_ground": 15.803,
+   "saves_satellite": 13.627
+  },
+  {
+   "design": "signed",
+   "loss": 0.3,
+   "runs": 300,
+   "seconds": 19.986,
+   "passes": 1,
+   "frames_up": 19.99,
+   "frames_down": 13.72,
+   "bytes_up": 11217.047,
+   "bytes_down": 3512.32,
+   "air_up": 10.915,
+   "air_down": 2.973,
+   "saves_ground": 21.26,
+   "saves_satellite": 17.853
+  }
+ ],
+ "sizes": {
+  "classical": {
+   "answer": 32,
+   "offer": 32,
+   "frames": 1,
+   "frame_sizes": [
+    67
+   ],
+   "overhead": 35,
+   "seconds_frames": 0.056,
+   "seconds_radiated": 0.075
+  },
+  "hybrid": {
+   "answer": 1120,
+   "offer": 1216,
+   "frames": 2,
+   "frame_sizes": [
+    595,
+    595
+   ],
+   "overhead": 35,
+   "seconds_frames": 0.992,
+   "seconds_radiated": 1.15
+  },
+  "signed": {
+   "answer": 4429,
+   "offer": 1216,
+   "frames": 5,
+   "frame_sizes": [
+    921,
+    921,
+    921,
+    921,
+    920
+   ],
+   "overhead": 35,
+   "seconds_frames": 3.837,
+   "seconds_radiated": 4.442
+  }
+ },
+ "compute_us": {
+  "classical": {
+   "offer": 116,
+   "answer": 260,
+   "accept": 215
+  },
+  "hybrid": {
+   "offer": 481,
+   "answer": 523,
+   "accept": 414
+  },
+  "signed": {
+   "offer": 476,
+   "answer": 1160,
+   "accept": 731
+  }
+ },
+ "estimate": {
+  "bytes": 1088,
+  "overhead": 45,
+  "frames": 2,
+  "seconds": 0.982
+ },
+ "ciphertext_only": {
+  "frames": 2,
+  "seconds_frames": 0.965
+ },
+ "today": {
+  "what": "one key sent up under a master key: the command of CCSDS 355.1-B-1, annex D",
+  "command_bytes": 67,
+  "frame_bytes": 97
+ }
+}

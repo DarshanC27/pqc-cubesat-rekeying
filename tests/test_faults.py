@@ -34,9 +34,8 @@ class SingleFaults(unittest.TestCase):
 class RulesSwitchedOff(unittest.TestCase):
     """The fault tester must notice when a rule of the state table is missing."""
 
-    def caught(self, rule, pairs=False):
-        runs = all_single(("next",), broken={rule})
-        return [r for *_, r in runs if r["lockout"] or r["waited"] > 2]
+    def caught(self, rule, probe="next"):
+        return [r for *_, r in all_single((probe,), broken={rule}) if r["lockout"] or r["waited"] > 2]
 
     def test_the_old_key_deleted_for_the_test_itself(self):
         self.assertTrue(self.caught("test-deletes-old"))
@@ -52,6 +51,9 @@ class RulesSwitchedOff(unittest.TestCase):
 
     def test_a_narrow_window_for_frame_numbers(self):
         self.assertTrue(self.caught("narrow-window"))
+
+    def test_an_end_that_speaks_before_it_saves(self):
+        self.assertTrue(self.caught("speak-before-saving", probe="now"))
 
 
 class RandomTrouble(unittest.TestCase):
