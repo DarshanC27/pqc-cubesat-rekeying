@@ -19,14 +19,14 @@
     "phase": "IDLE",
     "main": 1,
     "spare": null,
-    "key": "12247755611a",
+    "key": "5882316fe0d1",
     "commands_done": 0
    },
    "space-keys": {
     "phase": "IDLE",
     "main": 1,
     "spare": null,
-    "key": "12247755611a",
+    "key": "5882316fe0d1",
     "commands_done": 0
    }
   },
@@ -35,14 +35,14 @@
     "phase": "IDLE",
     "main": 2,
     "spare": null,
-    "key": "4c665f09485e",
+    "key": "7e7b235d80b3",
     "commands_done": 1
    },
    "space-keys": {
     "phase": "IDLE",
     "main": 2,
     "spare": null,
-    "key": "4c665f09485e",
+    "key": "7e7b235d80b3",
     "commands_done": 1
    }
   },
@@ -51,61 +51,61 @@
     "phase": "IDLE",
     "main": 3,
     "spare": null,
-    "key": "6f1bf2b7e628",
+    "key": "ea8394659424",
     "commands_done": 2
    },
    "space-keys": {
     "phase": "IDLE",
     "main": 3,
     "spare": null,
-    "key": "6f1bf2b7e628",
+    "key": "ea8394659424",
     "commands_done": 2
    }
   }
  ],
  "log": [
   {
-   "t": -20.792,
+   "t": -21.261,
    "what": "boot",
    "end": "satellite",
    "phase": "IDLE",
    "main": 1,
    "spare": null,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": -18.167,
+   "t": -19.13,
    "what": "ready",
    "end": "conditions"
   },
   {
-   "t": -17.374,
+   "t": -18.489,
    "what": "the pass is over",
    "end": "station"
   },
   {
-   "t": -16.607,
+   "t": -17.859,
    "what": "boot",
    "end": "ground",
    "phase": "IDLE",
    "main": 1,
    "spare": null,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": -15.426,
+   "t": -16.853,
    "what": "conditions",
    "end": "link",
    "loss": 0.15,
    "repeat": 0.15,
    "late": 0.0,
-   "cut_for": 14.4,
+   "cut_for": 15.9,
    "set_by": "10.77.9.40"
   },
   {
-   "t": -14.446,
+   "t": -15.974,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -115,16 +115,16 @@
    "phase": "ASKING",
    "main": 1,
    "spare": null,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 0.15,
+   "t": 0.036,
    "what": "a pass begins",
    "end": "station"
   },
   {
-   "t": 0.165,
+   "t": 0.045,
    "what": "frame",
    "end": "link",
    "number": 1,
@@ -133,7 +133,7 @@
    "fate": "repeated"
   },
   {
-   "t": 0.264,
+   "t": 0.114,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -143,11 +143,11 @@
    "phase": "COLLECTING",
    "main": 1,
    "spare": null,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 0.265,
+   "t": 0.115,
    "what": "frame",
    "end": "link",
    "number": 2,
@@ -156,7 +156,7 @@
    "fate": "repeated"
   },
   {
-   "t": 0.266,
+   "t": 0.115,
    "what": "frame",
    "end": "link",
    "number": 3,
@@ -165,7 +165,7 @@
    "fate": "ok"
   },
   {
-   "t": 0.266,
+   "t": 0.115,
    "what": "frame",
    "end": "link",
    "number": 4,
@@ -174,7 +174,7 @@
    "fate": "ok"
   },
   {
-   "t": 0.266,
+   "t": 0.115,
    "what": "frame",
    "end": "link",
    "number": 5,
@@ -183,7 +183,7 @@
    "fate": "ok"
   },
   {
-   "t": 0.266,
+   "t": 0.115,
    "what": "frame",
    "end": "link",
    "number": 6,
@@ -192,7 +192,7 @@
    "fate": "repeated"
   },
   {
-   "t": 0.266,
+   "t": 0.115,
    "what": "frame",
    "end": "link",
    "number": 7,
@@ -201,7 +201,7 @@
    "fate": "ok"
   },
   {
-   "t": 0.497,
+   "t": 0.344,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -211,16 +211,16 @@
    "phase": "ASKING",
    "main": 1,
    "spare": null,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 0.616,
+   "t": 0.496,
    "what": "refused a frame",
    "end": "satellite"
   },
   {
-   "t": 0.711,
+   "t": 0.585,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -230,16 +230,16 @@
    "phase": "ASKING",
    "main": 1,
    "spare": null,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 0.89,
+   "t": 0.74,
    "what": "refused a frame",
    "end": "ground"
   },
   {
-   "t": 0.927,
+   "t": 0.778,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -249,11 +249,11 @@
    "phase": "ASKING",
    "main": 1,
    "spare": null,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 1.145,
+   "t": 0.994,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -263,11 +263,11 @@
    "phase": "ASKING",
    "main": 1,
    "spare": null,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 1.36,
+   "t": 1.221,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -277,16 +277,34 @@
    "phase": "ASKING",
    "main": 1,
    "spare": null,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 1.57,
+   "t": 1.42,
    "what": "refused a frame",
    "end": "ground"
   },
   {
-   "t": 1.594,
+   "t": 1.442,
+   "what": "frame",
+   "end": "link",
+   "number": 8,
+   "direction": "up",
+   "bytes": 595,
+   "fate": "ok"
+  },
+  {
+   "t": 1.442,
+   "what": "frame",
+   "end": "link",
+   "number": 9,
+   "direction": "up",
+   "bytes": 595,
+   "fate": "ok"
+  },
+  {
+   "t": 1.442,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -296,29 +314,11 @@
    "phase": "SENDING",
    "main": 1,
    "spare": 2,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 1.595,
-   "what": "frame",
-   "end": "link",
-   "number": 8,
-   "direction": "up",
-   "bytes": 595,
-   "fate": "ok"
-  },
-  {
-   "t": 1.595,
-   "what": "frame",
-   "end": "link",
-   "number": 9,
-   "direction": "up",
-   "bytes": 595,
-   "fate": "ok"
-  },
-  {
-   "t": 2.183,
+   "t": 2.031,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -328,11 +328,11 @@
    "phase": "COLLECTING",
    "main": 1,
    "spare": null,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 2.764,
+   "t": 2.611,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -342,11 +342,11 @@
    "phase": "PENDING",
    "main": 1,
    "spare": 2,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 2.764,
+   "t": 2.612,
    "what": "CRASH: saved, but nothing sent",
    "end": "satellite",
    "rows": [
@@ -355,11 +355,11 @@
    "phase": "PENDING",
    "main": 1,
    "spare": 2,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 3.366,
+   "t": 3.214,
    "what": "frame",
    "end": "link",
    "number": 10,
@@ -368,7 +368,7 @@
    "fate": "ok"
   },
   {
-   "t": 3.366,
+   "t": 3.214,
    "what": "frame",
    "end": "link",
    "number": 11,
@@ -377,17 +377,17 @@
    "fate": "ok"
   },
   {
-   "t": 3.464,
+   "t": 3.263,
    "what": "boot",
    "end": "satellite",
    "phase": "PENDING",
    "main": 1,
    "spare": 2,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 3.954,
+   "t": 3.802,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -397,11 +397,11 @@
    "phase": "PENDING",
    "main": 1,
    "spare": 2,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 4.537,
+   "t": 4.385,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -411,11 +411,11 @@
    "phase": "PENDING",
    "main": 1,
    "spare": 2,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 4.538,
+   "t": 4.385,
    "what": "frame",
    "end": "link",
    "number": 12,
@@ -424,7 +424,7 @@
    "fate": "lost"
   },
   {
-   "t": 5.563,
+   "t": 5.402,
    "what": "frame",
    "end": "link",
    "number": 13,
@@ -433,7 +433,7 @@
    "fate": "ok"
   },
   {
-   "t": 5.564,
+   "t": 5.402,
    "what": "frame",
    "end": "link",
    "number": 14,
@@ -442,7 +442,7 @@
    "fate": "ok"
   },
   {
-   "t": 6.151,
+   "t": 5.989,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -452,11 +452,11 @@
    "phase": "PENDING",
    "main": 1,
    "spare": 2,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 6.739,
+   "t": 6.565,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -466,11 +466,11 @@
    "phase": "PENDING",
    "main": 1,
    "spare": 2,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 6.742,
+   "t": 6.566,
    "what": "frame",
    "end": "link",
    "number": 15,
@@ -479,7 +479,16 @@
    "fate": "repeated"
   },
   {
-   "t": 6.973,
+   "t": 6.812,
+   "what": "frame",
+   "end": "link",
+   "number": 16,
+   "direction": "up",
+   "bytes": 33,
+   "fate": "ok"
+  },
+  {
+   "t": 6.812,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -489,20 +498,11 @@
    "phase": "TESTING",
    "main": 1,
    "spare": 2,
-   "key": "12247755611a",
+   "key": "5882316fe0d1",
    "commands_done": 0
   },
   {
-   "t": 6.974,
-   "what": "frame",
-   "end": "link",
-   "number": 16,
-   "direction": "up",
-   "bytes": 33,
-   "fate": "ok"
-  },
-  {
-   "t": 7.035,
+   "t": 6.868,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -512,11 +512,11 @@
    "phase": "TRIAL",
    "main": 2,
    "spare": 1,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 0
   },
   {
-   "t": 7.036,
+   "t": 6.869,
    "what": "frame",
    "end": "link",
    "number": 17,
@@ -525,7 +525,7 @@
    "fate": "ok"
   },
   {
-   "t": 7.269,
+   "t": 7.111,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -535,11 +535,11 @@
    "phase": "CONFIRMING",
    "main": 2,
    "spare": 1,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 0
   },
   {
-   "t": 7.271,
+   "t": 7.112,
    "what": "CRASH: saved, but nothing sent",
    "end": "ground",
    "rows": [
@@ -548,30 +548,26 @@
    "phase": "CONFIRMING",
    "main": 2,
    "spare": 1,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 0
   },
   {
-   "t": 8.213,
+   "t": 7.697,
    "what": "boot",
    "end": "ground",
    "phase": "CONFIRMING",
    "main": 2,
    "spare": 1,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 0
   },
   {
-   "t": 8.67,
-   "what": "frame",
-   "end": "link",
-   "number": 18,
-   "direction": "up",
-   "bytes": 33,
-   "fate": "ok"
+   "t": 7.724,
+   "what": "refused a frame",
+   "end": "ground"
   },
   {
-   "t": 8.67,
+   "t": 8.054,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -581,11 +577,20 @@
    "phase": "CONFIRMING",
    "main": 2,
    "spare": 1,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 0
   },
   {
-   "t": 8.729,
+   "t": 8.055,
+   "what": "frame",
+   "end": "link",
+   "number": 18,
+   "direction": "up",
+   "bytes": 33,
+   "fate": "ok"
+  },
+  {
+   "t": 8.112,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -595,11 +600,11 @@
    "phase": "IDLE",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 0
   },
   {
-   "t": 8.729,
+   "t": 8.112,
    "what": "frame",
    "end": "link",
    "number": 19,
@@ -608,7 +613,7 @@
    "fate": "ok"
   },
   {
-   "t": 8.964,
+   "t": 8.347,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -618,11 +623,20 @@
    "phase": "IDLE",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 0
   },
   {
-   "t": 10.845,
+   "t": 9.897,
+   "what": "frame",
+   "end": "link",
+   "number": 20,
+   "direction": "up",
+   "bytes": 35,
+   "fate": "ok"
+  },
+  {
+   "t": 9.897,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -632,20 +646,11 @@
    "phase": "IDLE",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 0
   },
   {
-   "t": 10.846,
-   "what": "frame",
-   "end": "link",
-   "number": 20,
-   "direction": "up",
-   "bytes": 35,
-   "fate": "ok"
-  },
-  {
-   "t": 10.9,
+   "t": 9.95,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -655,11 +660,11 @@
    "phase": "IDLE",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 10.9,
+   "t": 9.951,
    "what": "frame",
    "end": "link",
    "number": 21,
@@ -668,7 +673,7 @@
    "fate": "ok"
   },
   {
-   "t": 11.13,
+   "t": 10.178,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -678,21 +683,30 @@
    "phase": "IDLE",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 20.182,
+   "t": 20.069,
    "what": "the pass is over",
    "end": "station"
   },
   {
-   "t": 26.19,
+   "t": 26.078,
    "what": "a pass begins",
    "end": "station"
   },
   {
-   "t": 26.447,
+   "t": 26.301,
+   "what": "frame",
+   "end": "link",
+   "number": 22,
+   "direction": "up",
+   "bytes": 36,
+   "fate": "ok"
+  },
+  {
+   "t": 26.301,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -702,20 +716,11 @@
    "phase": "ASKING",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 26.448,
-   "what": "frame",
-   "end": "link",
-   "number": 22,
-   "direction": "up",
-   "bytes": 36,
-   "fate": "ok"
-  },
-  {
-   "t": 26.527,
+   "t": 26.369,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -725,11 +730,11 @@
    "phase": "COLLECTING",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 26.527,
+   "t": 26.369,
    "what": "frame",
    "end": "link",
    "number": 23,
@@ -738,7 +743,7 @@
    "fate": "lost"
   },
   {
-   "t": 26.527,
+   "t": 26.369,
    "what": "frame",
    "end": "link",
    "number": 24,
@@ -747,7 +752,7 @@
    "fate": "lost"
   },
   {
-   "t": 26.527,
+   "t": 26.369,
    "what": "frame",
    "end": "link",
    "number": 25,
@@ -756,7 +761,7 @@
    "fate": "ok"
   },
   {
-   "t": 26.527,
+   "t": 26.369,
    "what": "frame",
    "end": "link",
    "number": 26,
@@ -765,7 +770,7 @@
    "fate": "ok"
   },
   {
-   "t": 26.527,
+   "t": 26.369,
    "what": "frame",
    "end": "link",
    "number": 27,
@@ -774,7 +779,7 @@
    "fate": "ok"
   },
   {
-   "t": 26.527,
+   "t": 26.369,
    "what": "frame",
    "end": "link",
    "number": 28,
@@ -783,7 +788,7 @@
    "fate": "ok"
   },
   {
-   "t": 27.19,
+   "t": 27.032,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -793,11 +798,11 @@
    "phase": "ASKING",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 27.41,
+   "t": 27.25,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -807,11 +812,11 @@
    "phase": "ASKING",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 27.63,
+   "t": 27.464,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -821,11 +826,11 @@
    "phase": "ASKING",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 27.839,
+   "t": 27.682,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -835,11 +840,11 @@
    "phase": "ASKING",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 28.216,
+   "t": 28.071,
    "what": "frame",
    "end": "link",
    "number": 29,
@@ -848,39 +853,7 @@
    "fate": "ok"
   },
   {
-   "t": 28.278,
-   "what": "step",
-   "end": "satellite",
-   "rows": [
-    "S2"
-   ],
-   "before": "COLLECTING",
-   "phase": "COLLECTING",
-   "main": 2,
-   "spare": null,
-   "key": "4c665f09485e",
-   "commands_done": 1
-  },
-  {
-   "t": 28.278,
-   "what": "frame",
-   "end": "link",
-   "number": 30,
-   "direction": "down",
-   "bytes": 256,
-   "fate": "ok"
-  },
-  {
-   "t": 28.278,
-   "what": "frame",
-   "end": "link",
-   "number": 31,
-   "direction": "down",
-   "bytes": 256,
-   "fate": "ok"
-  },
-  {
-   "t": 28.302,
+   "t": 28.09,
    "what": "conditions",
    "end": "link",
    "loss": 0.15,
@@ -890,7 +863,25 @@
    "set_by": "10.77.9.40"
   },
   {
-   "t": 29.537,
+   "t": 29.374,
+   "what": "frame",
+   "end": "link",
+   "number": 30,
+   "direction": "up",
+   "bytes": 36,
+   "fate": "lost"
+  },
+  {
+   "t": 31.475,
+   "what": "frame",
+   "end": "link",
+   "number": 31,
+   "direction": "up",
+   "bytes": 36,
+   "fate": "lost"
+  },
+  {
+   "t": 35.178,
    "what": "frame",
    "end": "link",
    "number": 32,
@@ -899,7 +890,7 @@
    "fate": "lost"
   },
   {
-   "t": 31.621,
+   "t": 38.88,
    "what": "frame",
    "end": "link",
    "number": 33,
@@ -908,7 +899,7 @@
    "fate": "lost"
   },
   {
-   "t": 35.322,
+   "t": 42.582,
    "what": "frame",
    "end": "link",
    "number": 34,
@@ -917,35 +908,17 @@
    "fate": "lost"
   },
   {
-   "t": 39.061,
-   "what": "frame",
-   "end": "link",
-   "number": 35,
-   "direction": "up",
-   "bytes": 36,
-   "fate": "lost"
-  },
-  {
-   "t": 42.729,
-   "what": "frame",
-   "end": "link",
-   "number": 36,
-   "direction": "up",
-   "bytes": 36,
-   "fate": "lost"
-  },
-  {
-   "t": 46.219,
+   "t": 46.106,
    "what": "the pass is over",
    "end": "station"
   },
   {
-   "t": 52.227,
+   "t": 52.114,
    "what": "a pass begins",
    "end": "station"
   },
   {
-   "t": 52.236,
+   "t": 52.121,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -955,93 +928,52 @@
    "phase": "ASKING",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 52.237,
+   "t": 52.122,
+   "what": "frame",
+   "end": "link",
+   "number": 35,
+   "direction": "up",
+   "bytes": 36,
+   "fate": "ok"
+  },
+  {
+   "t": 52.182,
+   "what": "step",
+   "end": "satellite",
+   "rows": [
+    "S2"
+   ],
+   "before": "COLLECTING",
+   "phase": "COLLECTING",
+   "main": 2,
+   "spare": null,
+   "key": "7e7b235d80b3",
+   "commands_done": 1
+  },
+  {
+   "t": 52.183,
+   "what": "frame",
+   "end": "link",
+   "number": 36,
+   "direction": "down",
+   "bytes": 256,
+   "fate": "ok"
+  },
+  {
+   "t": 52.183,
    "what": "frame",
    "end": "link",
    "number": 37,
-   "direction": "up",
-   "bytes": 36,
-   "fate": "ok"
-  },
-  {
-   "t": 52.298,
-   "what": "step",
-   "end": "satellite",
-   "rows": [
-    "S2"
-   ],
-   "before": "COLLECTING",
-   "phase": "COLLECTING",
-   "main": 2,
-   "spare": null,
-   "key": "4c665f09485e",
-   "commands_done": 1
-  },
-  {
-   "t": 52.299,
-   "what": "frame",
-   "end": "link",
-   "number": 38,
-   "direction": "down",
-   "bytes": 256,
-   "fate": "lost"
-  },
-  {
-   "t": 52.299,
-   "what": "frame",
-   "end": "link",
-   "number": 39,
-   "direction": "down",
-   "bytes": 256,
-   "fate": "lost"
-  },
-  {
-   "t": 53.141,
-   "what": "frame",
-   "end": "link",
-   "number": 40,
-   "direction": "up",
-   "bytes": 36,
-   "fate": "ok"
-  },
-  {
-   "t": 53.206,
-   "what": "step",
-   "end": "satellite",
-   "rows": [
-    "S2"
-   ],
-   "before": "COLLECTING",
-   "phase": "COLLECTING",
-   "main": 2,
-   "spare": null,
-   "key": "4c665f09485e",
-   "commands_done": 1
-  },
-  {
-   "t": 53.207,
-   "what": "frame",
-   "end": "link",
-   "number": 41,
    "direction": "down",
    "bytes": 256,
    "fate": "ok"
   },
   {
-   "t": 53.207,
-   "what": "frame",
-   "end": "link",
-   "number": 42,
-   "direction": "down",
-   "bytes": 256,
-   "fate": "ok"
-  },
-  {
-   "t": 53.438,
+   "t": 52.432,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -1051,11 +983,11 @@
    "phase": "ASKING",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 53.702,
+   "t": 52.635,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -1065,29 +997,47 @@
    "phase": "SENDING",
    "main": 2,
    "spare": 3,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 53.704,
+   "t": 52.636,
    "what": "frame",
    "end": "link",
-   "number": 43,
+   "number": 38,
    "direction": "up",
    "bytes": 595,
-   "fate": "repeated"
+   "fate": "lost"
   },
   {
-   "t": 53.704,
+   "t": 52.636,
    "what": "frame",
    "end": "link",
-   "number": 44,
+   "number": 39,
+   "direction": "up",
+   "bytes": 595,
+   "fate": "lost"
+  },
+  {
+   "t": 54.445,
+   "what": "frame",
+   "end": "link",
+   "number": 40,
    "direction": "up",
    "bytes": 595,
    "fate": "ok"
   },
   {
-   "t": 54.292,
+   "t": 54.445,
+   "what": "frame",
+   "end": "link",
+   "number": 41,
+   "direction": "up",
+   "bytes": 595,
+   "fate": "ok"
+  },
+  {
+   "t": 55.042,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -1097,11 +1047,11 @@
    "phase": "COLLECTING",
    "main": 2,
    "spare": null,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 54.877,
+   "t": 55.614,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -1111,25 +1061,29 @@
    "phase": "PENDING",
    "main": 2,
    "spare": 3,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 54.877,
+   "t": 55.614,
    "what": "frame",
    "end": "link",
-   "number": 45,
+   "number": 42,
    "direction": "down",
    "bytes": 256,
    "fate": "ok"
   },
   {
-   "t": 54.982,
-   "what": "refused a frame",
-   "end": "satellite"
+   "t": 55.844,
+   "what": "frame",
+   "end": "link",
+   "number": 43,
+   "direction": "up",
+   "bytes": 33,
+   "fate": "repeated"
   },
   {
-   "t": 55.108,
+   "t": 55.844,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -1139,29 +1093,11 @@
    "phase": "TESTING",
    "main": 2,
    "spare": 3,
-   "key": "4c665f09485e",
+   "key": "7e7b235d80b3",
    "commands_done": 1
   },
   {
-   "t": 55.11,
-   "what": "frame",
-   "end": "link",
-   "number": 46,
-   "direction": "up",
-   "bytes": 33,
-   "fate": "lost"
-  },
-  {
-   "t": 55.786,
-   "what": "frame",
-   "end": "link",
-   "number": 47,
-   "direction": "up",
-   "bytes": 33,
-   "fate": "ok"
-  },
-  {
-   "t": 55.848,
+   "t": 55.898,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -1171,20 +1107,20 @@
    "phase": "TRIAL",
    "main": 3,
    "spare": 2,
-   "key": "6f1bf2b7e628",
+   "key": "ea8394659424",
    "commands_done": 1
   },
   {
-   "t": 55.848,
+   "t": 55.898,
    "what": "frame",
    "end": "link",
-   "number": 48,
+   "number": 44,
    "direction": "down",
    "bytes": 256,
    "fate": "ok"
   },
   {
-   "t": 56.081,
+   "t": 56.126,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -1194,20 +1130,20 @@
    "phase": "CONFIRMING",
    "main": 3,
    "spare": 2,
-   "key": "6f1bf2b7e628",
+   "key": "ea8394659424",
    "commands_done": 1
   },
   {
-   "t": 56.082,
+   "t": 56.127,
    "what": "frame",
    "end": "link",
-   "number": 49,
+   "number": 45,
    "direction": "up",
    "bytes": 33,
    "fate": "ok"
   },
   {
-   "t": 56.142,
+   "t": 56.187,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -1217,20 +1153,57 @@
    "phase": "IDLE",
    "main": 3,
    "spare": null,
-   "key": "6f1bf2b7e628",
+   "key": "ea8394659424",
    "commands_done": 1
   },
   {
-   "t": 56.143,
+   "t": 56.187,
    "what": "frame",
    "end": "link",
-   "number": 50,
+   "number": 46,
+   "direction": "down",
+   "bytes": 256,
+   "fate": "lost"
+  },
+  {
+   "t": 56.59,
+   "what": "refused a frame",
+   "end": "satellite"
+  },
+  {
+   "t": 56.806,
+   "what": "frame",
+   "end": "link",
+   "number": 47,
+   "direction": "up",
+   "bytes": 33,
+   "fate": "ok"
+  },
+  {
+   "t": 56.86,
+   "what": "step",
+   "end": "satellite",
+   "rows": [
+    "S17"
+   ],
+   "before": "IDLE",
+   "phase": "IDLE",
+   "main": 3,
+   "spare": null,
+   "key": "ea8394659424",
+   "commands_done": 1
+  },
+  {
+   "t": 56.861,
+   "what": "frame",
+   "end": "link",
+   "number": 48,
    "direction": "down",
    "bytes": 256,
    "fate": "ok"
   },
   {
-   "t": 56.379,
+   "t": 57.129,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -1240,20 +1213,20 @@
    "phase": "IDLE",
    "main": 3,
    "spare": null,
-   "key": "6f1bf2b7e628",
+   "key": "ea8394659424",
    "commands_done": 1
   },
   {
-   "t": 58.766,
+   "t": 58.592,
    "what": "frame",
    "end": "link",
-   "number": 51,
+   "number": 49,
    "direction": "up",
    "bytes": 35,
    "fate": "ok"
   },
   {
-   "t": 58.766,
+   "t": 58.592,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -1263,11 +1236,11 @@
    "phase": "IDLE",
    "main": 3,
    "spare": null,
-   "key": "6f1bf2b7e628",
+   "key": "ea8394659424",
    "commands_done": 1
   },
   {
-   "t": 58.82,
+   "t": 58.645,
    "what": "step",
    "end": "satellite",
    "rows": [
@@ -1277,52 +1250,20 @@
    "phase": "IDLE",
    "main": 3,
    "spare": null,
-   "key": "6f1bf2b7e628",
+   "key": "ea8394659424",
    "commands_done": 2
   },
   {
-   "t": 58.821,
+   "t": 58.646,
    "what": "frame",
    "end": "link",
-   "number": 52,
+   "number": 50,
    "direction": "down",
    "bytes": 256,
-   "fate": "lost"
-  },
-  {
-   "t": 59.445,
-   "what": "frame",
-   "end": "link",
-   "number": 53,
-   "direction": "up",
-   "bytes": 35,
    "fate": "ok"
   },
   {
-   "t": 59.498,
-   "what": "step",
-   "end": "satellite",
-   "rows": [
-    "S16"
-   ],
-   "before": "IDLE",
-   "phase": "IDLE",
-   "main": 3,
-   "spare": null,
-   "key": "6f1bf2b7e628",
-   "commands_done": 2
-  },
-  {
-   "t": 59.499,
-   "what": "frame",
-   "end": "link",
-   "number": 54,
-   "direction": "down",
-   "bytes": 256,
-   "fate": "repeated"
-  },
-  {
-   "t": 59.729,
+   "t": 58.874,
    "what": "step",
    "end": "ground",
    "rows": [
@@ -1332,13 +1273,8 @@
    "phase": "IDLE",
    "main": 3,
    "spare": null,
-   "key": "6f1bf2b7e628",
+   "key": "ea8394659424",
    "commands_done": 2
-  },
-  {
-   "t": 59.767,
-   "what": "refused a frame",
-   "end": "ground"
   }
  ]
 }

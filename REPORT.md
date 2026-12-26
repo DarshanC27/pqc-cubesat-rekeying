@@ -117,7 +117,17 @@ One rule of the state table was switched off at a time. The numbers are lockouts
 | Save, then speak (here: speak, then save) | 4 of 540 | 0 of 420 | 0 of 50 |
 | Key changes have rising numbers (here: any number is accepted) | 0 of 540 | 0 of 420 | 0 of 50 |
 
-The fault tester is only worth something if it finds broken versions. Of 8 rules, 6 led to lockouts when they were switched off. These runs found no lockout without: "A repeated test is not a second command"; "Key changes have rising numbers". That does not make a rule useless. The rule about repeated tests is needed when the ground sends its test twice, both arrive, every answer is lost, and the ground then gives up and deletes the new key. That takes several faults in a row, so a direct test in tests/test_switch.py covers it. For the numbers of key changes, the frame numbers already stop old messages, so that rule is a second line of defence. The narrow window is worth a thought: the security standard lets a mission choose how far ahead a frame number may be. A ground station that calls into a dead link runs past a small window and is then refused for good.
+The fault tester is only worth something if it finds broken versions. Of 8 rules, 6 led to lockouts when they were switched off. These runs found no lockout without: "A repeated test is not a second command"; "Key changes have rising numbers". That does not make a rule useless. The rule about repeated tests is needed when the ground sends its test twice, both arrive, every answer is lost, and the ground then gives up and deletes the new key. That takes several faults in a row, so a direct test in tests/test_switch.py covers it, and the search through every order of events finds it. For the numbers of key changes, the frame numbers already stop old messages, so that rule is a second line of defence. The narrow window is worth a thought: the security standard lets a mission choose how far ahead a frame number may be. A ground station that calls into a dead link runs past a small window and is then refused for good.
+
+### Every order of events, up to a limit
+
+Single faults and random runs only see some orders of events. So a search goes through all of them, with the real code of both state machines and not with a drawing of it.
+
+In every state the search tries everything that can happen next: a frame that was sent arrives now, late, again, after a newer one or never; a time limit runs out at either end; the ground speaks again with either key; the operator gives an order. A crash needs no step of its own: each end saves before it speaks, so a crash only loses frames. While the ground speaks at most 8 times, with up to 2 key changes and 1 normal command, 237,802 different states can be reached. In 0 of them the two ends share no key for commands. They come down to 1,603 pairs of saved states, and from 1,603 of those a normal command works in the next good pass. Neither end ever holds more than 2 command keys.
+
+With a rule switched off and at most 5 messages from the ground, the search finds a lockout for 4 of 8 rules: "The old key goes only after a second command", "A repeated test is not a second command", "When time is up, the new key goes", "The ground keeps the old key until the satellite has deleted it". It can't see what the others are for ("The ground's frame counter is saved", "Any higher frame number is accepted", "Save, then speak", "Key changes have rising numbers"): a counter lost in a reboot, a long silence and the order inside one step are not part of it, and old numbers are already stopped by the frame numbers.
+
+This is not a proof. Longer stories are left out, and the search uses the X25519-only design, which has one piece in each direction. The switch is the same in all three designs.
 
 ### Passes needed
 
@@ -165,7 +175,7 @@ Six containers on two internal networks that only the link emulator and its cond
 | The satellite never holds more than two command keys | 2 at most, counted in both slots of the saved state after every save | all runs |
 | 2 frames and about 1 second for the ciphertext | 2 frames and 0.965 s; 1.15 s for the whole answer with the channel code | `tests/test_pieces_and_link.py` |
 
-53 tests passed, 0 failed and 0 were skipped. The list is in [results/tests.txt](results/tests.txt).
+56 tests passed, 0 failed and 0 were skipped. The list is in [results/tests.txt](results/tests.txt).
 
 ## What was surprising
 
@@ -177,7 +187,7 @@ Six containers on two internal networks that only the link emulator and its cond
 ## Limits
 
 - Everything is simulated. No radio, no real orbit and no satellite hardware. The key-change messages are experimental and approved by nobody.
-- The argument for no lockout is a table and tests, not a machine-checked proof. Three or more faults were only tried at random.
+- The argument for no lockout is a table, tests and a search with a limit, not a proof. Beyond that limit, three or more faults were only tried at random.
 - An attacker who already has the current key and can also transmit can replace the ground in the hybrid design. The signed design stops that at the satellite, but not a false satellite that talks to the ground.
 - Saved state is assumed to stay as it was written. Memory that goes bad later, and wear of the flash, are left out.
 - Commands are authenticated, not hidden. That is the standard's baseline for telecommand. Anyone who listens can read them.
@@ -190,7 +200,7 @@ Six containers on two internal networks that only the link emulator and its cond
 
 ## Next steps
 
-1. Search every order of events with a model checker such as TLA+, and compare it with the tests.
+1. Take the limit away from the search through every order of events, for example with a proof in TLA+.
 2. Let the satellite sign its public keys too, so that a stolen current key can't fool the ground.
 3. Run the satellite's side on a small ARM board, and measure time and memory.
 4. Use a changed key with CryptoLib.

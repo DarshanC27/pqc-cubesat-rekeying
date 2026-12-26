@@ -166,6 +166,7 @@ def experiments(out, small):
     bad |= box("-m", "rekey.campaign", "designs", *where, *n(30))
     bad |= box("-m", "rekey.campaign", "sweep", *where, *n(20))
     bad |= box("-m", "rekey.campaign", "rules", *where, *n(250))
+    bad |= box("-m", "rekey.campaign", "orders", *where, *n(5))
     bad |= box("-m", "rekey.campaign", "pairs", *where, *n(12))
     bad |= box("-m", "rekey.campaign", "random", *where, *n(2000))
     return bad

@@ -10,6 +10,7 @@ Live pages: [results](https://darshanc27.github.io/post-quantum-lab/pqc-cubesat-
 
 - **No single fault caused a lockout.** 180 different faults, spread over every step of a key change, 0 lockouts. A normal command worked in pass 1 at the latest.
 - **No random run did either.** 100,000 key changes with random loss, repeats, crashes and cuts, 0 lockouts. So the true rate is probably below 3 in 100,000 (95% confidence). It is not "impossible".
+- **No order of events did, up to a limit.** A search tried everything that can happen next in every state, while the ground speaks at most 8 times: 237,802 states, 0 lockouts. It also finds a broken rule that all the runs above miss.
 - **Switching at once does lose the satellite.** The naive version was locked out by 10 of 132 single faults and in 2,558 of 10,000 random runs.
 - **The post-quantum part is small.** A whole key change takes 3.3 seconds of contact at 9,600 bit/s, against 1.1 for X25519 alone.
 
@@ -53,14 +54,14 @@ The numbers are those in the picture.
 
 ## Tests
 
-`python run.py tests` last gave: 53 passed, 0 failed, 0 skipped. The list is in [results/tests.txt](results/tests.txt).
+`python run.py tests` last gave: 56 passed, 0 failed, 0 skipped. The list is in [results/tests.txt](results/tests.txt).
 
-The tests also switch off six rules of the state table, one at a time, and check that the fault tester notices.
+The tests also switch off six rules of the state table, one at a time, and check that the fault tester notices. A seventh is only noticed by the search through every order of events.
 
 ## Limits
 
 - Everything is simulated. No radio, no real orbit and no satellite hardware. The key-change messages are experimental and approved by nobody.
-- The argument for no lockout is a table and tests, not a machine-checked proof. Three or more faults were only tried at random.
+- The argument for no lockout is a table, tests and a search with a limit, not a proof. Beyond that limit, three or more faults were only tried at random.
 - An attacker who already has the current key and can also transmit can replace the ground in the hybrid design. The signed design stops that at the satellite, but not a false satellite that talks to the ground.
 - Saved state is assumed to stay as it was written. Memory that goes bad later, and wear of the flash, are left out.
 
@@ -71,7 +72,7 @@ The tests also switch off six rules of the state table, one at a time, and check
 | [rekey/ground.py](rekey/ground.py), [rekey/satellite.py](rekey/satellite.py) | The two state machines, without a clock or a socket |
 | [rekey/keys.py](rekey/keys.py), [rekey/frames.py](rekey/frames.py), [rekey/messages.py](rekey/messages.py), [rekey/pieces.py](rekey/pieces.py) | Key agreement, frames, messages, splitting and reassembly |
 | [rekey/store.py](rekey/store.py), [rekey/link.py](rekey/link.py) | Saved state in two slots; link emulator and pass planner |
-| [rekey/sim.py](rekey/sim.py), [rekey/faults.py](rekey/faults.py), [rekey/trouble.py](rekey/trouble.py) | Simulator, fault tester, random trouble |
+| [rekey/sim.py](rekey/sim.py), [rekey/faults.py](rekey/faults.py), [rekey/trouble.py](rekey/trouble.py), [rekey/explore.py](rekey/explore.py) | Simulator, fault tester, random trouble, every order of events |
 | [rekey/naive.py](rekey/naive.py) | The version that switches at once |
 | [rekey/campaign.py](rekey/campaign.py), [rekey/live.py](rekey/live.py) | The experiments; the live demo in containers |
 | [docs/](docs) | The state table, the [message formats](docs/formats.md), the picture |

@@ -49,12 +49,12 @@
  ],
  "limits": [
   "Everything is simulated. No radio, no real orbit and no satellite hardware. The key-change messages are experimental and approved by nobody.",
-  "The argument for no lockout is a table and tests, not a machine-checked proof. Three or more faults were only tried at random.",
+  "The argument for no lockout is a table, tests and a search with a limit, not a proof. Beyond that limit, three or more faults were only tried at random.",
   "An attacker who already has the current key and can also transmit can replace the ground in the hybrid design. The signed design stops that at the satellite, but not a false satellite that talks to the ground.",
   "Saved state is assumed to stay as it was written. Memory that goes bad later, and wear of the flash, are left out."
  ],
  "tests": {
-  "passed": 53,
+  "passed": 56,
   "failed": 0,
   "skipped": 0,
   "command": "python run.py tests",

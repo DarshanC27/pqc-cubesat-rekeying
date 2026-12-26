@@ -8,11 +8,12 @@
     sweep    (c) passes needed against loss, pass length and link speed
     designs  (d) classical, hybrid and signed: bytes, frames, time
     rules    (e) one rule of the state table switched off at a time: does it matter?
+    orders   (f) every order of events, while the ground speaks at most N times (--runs N)
 """
 import argparse, collections, json, os, statistics, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from . import faults, frames as fr, ground, keys, messages as ms, pieces as pc, sim, trouble
+from . import explore, faults, frames as fr, ground, keys, messages as ms, pieces as pc, sim, trouble
 from .link import Passes
 
 RULES = {
@@ -270,9 +271,29 @@ def rules(out, pool, runs=None, **_):
                                                         for k in ("single", "pairs", "random")), flush=True)
 
 
+# ---- (f) every order of events, up to a limit
+
+def _orders(job):
+    rule, sends = job
+    return rule, explore.explore(sends, broken=(rule,) if rule else ())
+
+
+def orders(out, pool, runs=None, **_):
+    """The careful version as far as the limit, and each rule switched off with a smaller one."""
+    data = {"careful": None, "rules": {}}
+    for rule, r in pool.map(_orders, [(None, runs or 8), *((rule, 5) for rule in RULES)]):
+        if rule:
+            data["rules"][rule] = r
+        else:
+            data["careful"] = r
+        print(f"every order, {rule or 'careful version'}: {r['states']:,} states, {r['no_shared_key']} without a shared key, "
+              f"{r['no_command']} where a command fails", flush=True)
+    save(out / "orders.json", data)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("name", choices=["single", "pairs", "random", "sweep", "designs", "rules"])
+    p.add_argument("name", choices=["single", "pairs", "random", "sweep", "designs", "rules", "orders"])
     p.add_argument("--runs", type=int)
     p.add_argument("--out", default="results")
     a = p.parse_args()

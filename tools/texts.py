@@ -54,6 +54,22 @@ def random_note(v):
             f"The naive version was locked out in {v['random_naive_lost']:,} of {v['random_naive_runs']:,} runs.")
 
 
+def orders_note(v):
+    """What the search through every order of events did, found and cannot show: three paragraphs."""
+    c, rules = v["orders"]["careful"], v["orders"]["rules"]
+    found, not_found = ([r for r in rules if bool(rules[r]["no_shared_key"]) == hit] for hit in (True, False))
+    limit = max(x["sends"] for x in rules.values())
+    name = lambda r: '"' + RULE_NAMES[r].split(" (")[0] + '"'
+    return (f"In every state the search tries everything that can happen next: a frame that was sent arrives now, late, again, after a newer one or never; a time limit runs out at either end; "
+            f"the ground speaks again with either key; the operator gives an order. A crash needs no step of its own: each end saves before it speaks, so a crash only loses frames. "
+            f"While the ground speaks at most {c['sends']} times, with up to {c['changes']} key changes and {c['commands']} normal command, {c['states']:,} different states can be reached. "
+            f"In {c['no_shared_key']} of them the two ends share no key for commands. They come down to {c['pairs']:,} pairs of saved states, and from {c['pairs'] - c['no_command']:,} of those a normal command works in the next good pass. "
+            f"Neither end ever holds more than {c['max_keys']} command keys.",
+            f"With a rule switched off and at most {limit} messages from the ground, the search finds a lockout for {len(found)} of {len(rules)} rules: {', '.join(map(name, found))}. "
+            f"It can't see what the others are for ({', '.join(map(name, not_found))}): a counter lost in a reboot, a long silence and the order inside one step are not part of it, and old numbers are already stopped by the frame numbers.",
+            "This is not a proof. Longer stories are left out, and the search uses the X25519-only design, which has one piece in each direction. The switch is the same in all three designs.")
+
+
 def lockouts(v, rule):
     x = v["rules"][rule]
     return sum(x[kind].get("lockout", 0) for kind in ("single", "pairs", "random"))
@@ -67,7 +83,8 @@ def rules_note(v):
         text += ("These runs found no lockout without: " + "; ".join(f'"{RULE_NAMES[r].split(" (")[0]}"' for r in idle) + ". That does not make a rule useless. ")
         if "repeated-test-counts" in idle:
             text += ("The rule about repeated tests is needed when the ground sends its test twice, both arrive, every answer is lost, and the ground then gives up and deletes "
-                     "the new key. That takes several faults in a row, so a direct test in tests/test_switch.py covers it. ")
+                     "the new key. That takes several faults in a row, so a direct test in tests/test_switch.py covers it"
+                     + (", and the search through every order of events finds it. " if v["orders"]["rules"]["repeated-test-counts"]["no_shared_key"] else ". "))
         if "any-number" in idle:
             text += "For the numbers of key changes, the frame numbers already stop old messages, so that rule is a second line of defence. "
     return text + ("The narrow window is worth a thought: the security standard lets a mission choose how far ahead a frame number may be. A ground station that "
@@ -131,7 +148,7 @@ def method_html(v):
 
 def limits(v):
     return ["Everything is simulated. No radio, no real orbit and no satellite hardware. The key-change messages are experimental and approved by nobody.",
-            "The argument for no lockout is a table and tests, not a machine-checked proof. Three or more faults were only tried at random.",
+            "The argument for no lockout is a table, tests and a search with a limit, not a proof. Beyond that limit, three or more faults were only tried at random.",
             "An attacker who already has the current key and can also transmit can replace the ground in the hybrid design. The signed design stops that at the satellite, but not a false satellite that talks to the ground.",
             "Saved state is assumed to stay as it was written. Memory that goes bad later, and wear of the flash, are left out."]
 
@@ -257,6 +274,12 @@ One rule of the state table was switched off at a time. The numbers are lockouts
 
 {rules_note(v)}
 
+### Every order of events, up to a limit
+
+Single faults and random runs only see some orders of events. So a search goes through all of them, with the real code of both state machines and not with a drawing of it.
+
+{(chr(10) * 2).join(orders_note(v))}
+
 ### Passes needed
 
 Share of key changes that were complete in one pass, for {v['sweep'][0]['runs']} key changes each. In brackets: the most passes that any of them needed.
@@ -315,7 +338,7 @@ Six containers on two internal networks that only the link emulator and its cond
 
 ## Next steps
 
-1. Search every order of events with a model checker such as TLA+, and compare it with the tests.
+1. Take the limit away from the search through every order of events, for example with a proof in TLA+.
 2. Let the satellite sign its public keys too, so that a stolen current key can't fool the ground.
 3. Run the satellite's side on a small ARM board, and measure time and memory.
 4. Use a changed key with CryptoLib.
@@ -363,6 +386,7 @@ Live pages: [results]({SITE}{SLUG}/results.html) · [the story, for a child and 
 
 - **No single fault caused a lockout.** {v['real_faults']} different faults, spread over every step of a key change, {v['real_lost']} lockouts. A normal command worked in pass {v['real_worst_wait']} at the latest.
 - **No random run did either.** {v['random_runs']:,} key changes with random loss, repeats, crashes and cuts, {v['random_lost']} lockouts. So the true rate is probably below {v['bound']:,.0f} in 100,000 (95% confidence). It is not "impossible".
+- **No order of events did, up to a limit.** A search tried everything that can happen next in every state, while the ground speaks at most {v['orders']['careful']['sends']} times: {v['orders']['careful']['states']:,} states, {v['orders']['careful']['no_shared_key'] + v['orders']['careful']['no_command']} lockouts. It also finds a broken rule that all the runs above miss.
 - **Switching at once does lose the satellite.** The naive version was locked out by {v['naive_lost']} of {v['naive_faults']} single faults and in {v['random_naive_lost']:,} of {v['random_naive_runs']:,} random runs.
 - **The post-quantum part is small.** A whole key change takes {c['hybrid']['seconds']:.1f} seconds of contact at 9,600 bit/s, against {c['classical']['seconds']:.1f} for X25519 alone.
 
@@ -408,7 +432,7 @@ The numbers are those in the picture.
 
 `python run.py tests` last gave: {t['passed']} passed, {t['failed']} failed, {t['skipped']} skipped. The list is in [results/tests.txt](results/tests.txt).
 
-The tests also switch off six rules of the state table, one at a time, and check that the fault tester notices.
+The tests also switch off six rules of the state table, one at a time, and check that the fault tester notices. A seventh is only noticed by the search through every order of events.
 
 ## Limits
 
@@ -421,7 +445,7 @@ The tests also switch off six rules of the state table, one at a time, and check
 | [rekey/ground.py](rekey/ground.py), [rekey/satellite.py](rekey/satellite.py) | The two state machines, without a clock or a socket |
 | [rekey/keys.py](rekey/keys.py), [rekey/frames.py](rekey/frames.py), [rekey/messages.py](rekey/messages.py), [rekey/pieces.py](rekey/pieces.py) | Key agreement, frames, messages, splitting and reassembly |
 | [rekey/store.py](rekey/store.py), [rekey/link.py](rekey/link.py) | Saved state in two slots; link emulator and pass planner |
-| [rekey/sim.py](rekey/sim.py), [rekey/faults.py](rekey/faults.py), [rekey/trouble.py](rekey/trouble.py) | Simulator, fault tester, random trouble |
+| [rekey/sim.py](rekey/sim.py), [rekey/faults.py](rekey/faults.py), [rekey/trouble.py](rekey/trouble.py), [rekey/explore.py](rekey/explore.py) | Simulator, fault tester, random trouble, every order of events |
 | [rekey/naive.py](rekey/naive.py) | The version that switches at once |
 | [rekey/campaign.py](rekey/campaign.py), [rekey/live.py](rekey/live.py) | The experiments; the live demo in containers |
 | [docs/](docs) | The state table, the [message formats](docs/formats.md), the picture |

@@ -117,7 +117,7 @@ def numbers(folder):
     v |= {"pairs_runs": p["real"]["runs"], "pairs_lost": p["real"]["ends"].get("lockout", 0), "pairs_late": p["real"]["ends"].get("late", 0),
           "pairs_unsettled": p["real"]["ends"].get("not settled", 0), "pairs_firsts": p["first_faults"], "pairs_of": p["of"],
           "pairs_wait": max(int(x) for x in p["real"]["waited"] if x != "None"), "pairs_keys": p["real"]["max_keys"]}
-    v["designs"], v["sweep"], v["rules"], v["live"] = (load(folder, x) for x in ("designs.json", "sweep.json", "rules.json", "live-demo.json"))
+    v["designs"], v["sweep"], v["rules"], v["orders"], v["live"] = (load(folder, x) for x in ("designs.json", "sweep.json", "rules.json", "orders.json", "live-demo.json"))
     v["single"] = s
     first, about = tests.read_text(encoding="utf-8").splitlines()[:2]
     v["tests"] = dict(zip(("passed", "failed", "skipped"), (int(x.split()[0]) for x in first.split(","))))
@@ -211,6 +211,11 @@ def results_page(v):
         k.section("Which rule matters? Switch one off and count the lockouts",
                   k.table(["Rule that was switched off", "Single faults", "Pairs of faults", "Random trouble"], rules), texts.rules_note(v),
                   note="Runs that ended in a lockout. The careful version has none in any column."),
+        k.section(f"{v['orders']['careful']['states']:,} states, every order of events, {v['orders']['careful']['no_shared_key'] + v['orders']['careful']['no_command']} lockouts",
+                  k.table(["Version", "The ground speaks at most", "States reached", "States without a shared key"],
+                          [("Careful version", f"{(o := v['orders']['careful'])['sends']} times", o["states"], o["no_shared_key"]),
+                           *((texts.RULE_NAMES[r], f"{x['sends']} times", x["states"], x["no_shared_key"]) for r, x in v["orders"]["rules"].items())]),
+                  *texts.orders_note(v), note="A search with the real code of both ends. In every state it tries everything that can happen next."),
         k.section(f"At 9,600 bits a second, {v['fast_one_pass']} of {v['fast_runs']:,} key changes fit into one pass",
                   k.lines(loss, {f"{sp:,} bit/s": [(v["sw"][(sp, 5, l)]["contact_median"],) * 2 + (v["sw"][(sp, 5, l)]["contact_95"],) for l in loss] for sp in (9600, 1200, 300)},
                           xlabel="Frames lost, in %", ylabel="Seconds of contact for one key change (line: median; band: up to the slowest 5%)", unit="s"),
