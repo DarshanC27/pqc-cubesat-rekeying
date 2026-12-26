@@ -2,7 +2,7 @@
 
 A simulated small satellite changes its command keys over a poor radio link with X25519 and ML-KEM-768 together, and a fault tester tries to make the ground station lose it.
 
-Live pages: [results](https://darshanc27.github.io/post-quantum-lab/pqc-cubesat-rekeying/results.html) · [the story, for a child and a grown-up](https://darshanc27.github.io/post-quantum-lab/pqc-cubesat-rekeying/story.html) · [all ten projects](https://darshanc27.github.io/post-quantum-lab/)
+Live pages: [results](https://darshanc27.github.io/post-quantum-lab/pqc-cubesat-rekeying/results.html) · [the story, for a child and a grown-up](https://darshanc27.github.io/post-quantum-lab/pqc-cubesat-rekeying/story.html) · [all projects](https://darshanc27.github.io/post-quantum-lab/)
 
 ![The data flow in eleven numbered steps](docs/architecture.svg)
 
